@@ -1,0 +1,14 @@
+id,repo,sha,date,category,mapped_operator,rationale
+1,dwavesystems/dimod,c39677b4a7,2021-07-22,F2,CRH,inequality-to-equality constraint passed the wrong constant (right-hand side)
+2,dwavesystems/dimod,736c6ab5a7,2021-07-16,F2,CRH,boundary case ub==lb mishandled in inequality constraint (<= vs <)
+3,dwavesystems/dimod,1ca7e6fe6e,2021-02-19,F2,CRH,wrong linear bias in equality-constraint penalty (DQM)
+4,dwavesystems/dimod,846611f5e3,2023-04-17,F2,CDR,discrete (one-hot) constraint wrongly marked after fix_variables -> constraint effectively lost
+5,dwavesystems/dimod,d1ccb7ed25,2018-02-09,F6,OFF,model offset not applied to reported energies
+6,dwavesystems/dimod,8a8a90359c,2018-03-14,F6,OFF,ExactSolver energies omitted the BQM offset
+7,qiskit-community/qiskit-optimization,77e4776af7,2022-04-21,F7,OFF/ISG,identity (constant) terms dropped in Ising<->QUBO translation
+8,entropicalabs/openqaoa,9d39cb140f,2023-03-03,F6,OFF,constant term missing from energy_expectation
+9,jpmorganchase/qokit,d6371a0fe5,2023-12-13,F3,SGN,sign of gamma flipped in fixed-parameter initialisation
+10,jpmorganchase/qokit,1aa27c12de,2025-02-13,F3,SGN,wrong sign in SK-model cost
+11,qiskit-community/qiskit-optimization,b606c9ac55,2023-09-05,F5,IDX,order of slack variables wrong in InequalityToEquality (variable mapping)
+12,entropicalabs/openqaoa,dd314293a1,2022-11-16,F5,IDX,singlet coefficients mapped by node list instead of node order in hamiltonian_from_graph
+13,jpmorganchase/qokit,94e302488c,2025-07-01,F7,ISG,hard-coded factor 2 for four-body terms in term conversion (issue 103)

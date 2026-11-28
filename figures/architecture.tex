@@ -1,0 +1,64 @@
+\documentclass[border=4pt,tikz]{standalone}
+\usepackage{times}
+\usetikzlibrary{positioning,fit,backgrounds,arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[
+  font=\small,
+  node distance=3mm,
+  mod/.style={draw,rounded corners=2pt,line width=0.7pt,inner sep=4pt,align=center,fill=white},
+  sub/.style={draw,line width=0.4pt,inner sep=3.2pt,align=center,fill=white,minimum height=7.4mm,font=\footnotesize},
+  io/.style={draw,line width=0.7pt,inner sep=4pt,align=center,fill=black!5,minimum height=9mm,font=\small},
+  grp/.style={draw,line width=0.7pt,rounded corners=3pt,inner sep=5pt,fill=black!2},
+  lbl/.style={font=\footnotesize\itshape,inner sep=1pt},
+  ar/.style={-{Latex[length=2mm,width=1.4mm]},line width=0.6pt},
+  dar/.style={-{Latex[length=2mm,width=1.4mm]},line width=0.6pt,dashed},
+]
+
+% ---------------- inputs
+\node[io] (enc) {encoder under test\\[-1pt]\footnotesize $\mathcal{E}: I \mapsto (h,J,e_0)$};
+\node[io,below=5mm of enc] (spec) {declared scoring\\[-1pt]\footnotesize specification $\sigma$};
+\node[io,below=5mm of spec] (dev) {device precision\\[-1pt]\footnotesize $b$ bits};
+
+% ---------------- module 1
+\node[sub,right=16mm of enc.east,anchor=west,yshift=7mm] (psc) {M1.1 penalty sufficiency};
+\node[sub,below=1.6mm of psc.south west,anchor=north west] (wf) {M1.2 well-formedness audit};
+\node[sub,below=1.6mm of wf.south west,anchor=north west] (emr) {M1.3 encoding relations EMR$_{1..7}$};
+\node[sub,below=1.6mm of emr.south west,anchor=north west] (spc) {M1.4 specification conformance};
+\begin{scope}[on background layer]
+\node[grp,fit=(psc)(wf)(emr)(spc)] (M1) {};
+\end{scope}
+\node[lbl,above=0.6mm of M1.north] {\textbf{M1} \ Static encoding analyser \ \ (0 shots, no reference)};
+
+% ---------------- module 2
+\node[sub,right=14mm of M1.east,anchor=west,yshift=5.2mm] (mr) {M2.1 metamorphic battery MR$_{1..6}$};
+\node[sub,below=1.6mm of mr.south west,anchor=north west] (sve) {M2.2 stochastic verdict engine};
+\node[sub,below=1.6mm of sve.south west,anchor=north west] (xenc) {M2.3 cross-encoding differential};
+\begin{scope}[on background layer]
+\node[grp,fit=(mr)(sve)(xenc)] (M2) {};
+\end{scope}
+\node[lbl,above=0.6mm of M2.north] {\textbf{M2} \ Dynamic relation engine \ \ (sampled, no reference)};
+
+% ---------------- module 3
+\node[sub,below=12mm of M2.south,anchor=north,xshift=0mm] (ps) {M3.1 soundness certificate};
+\node[sub,below=1.6mm of ps.south west,anchor=north west] (pd) {M3.2 device-grid conformance};
+\node[sub,below=1.6mm of pd.south west,anchor=north west] (dr) {M3.3 dynamic-range report};
+\begin{scope}[on background layer]
+\node[grp,fit=(ps)(pd)(dr)] (M3) {};
+\end{scope}
+\node[lbl,above=0.6mm of M3.north,xshift=-6mm] {\textbf{M3} \ Deployment readiness auditor};
+
+% ---------------- verdict
+\node[io,right=14mm of M2.east,anchor=west] (v1) {fault verdict\\[-1pt]\footnotesize flag $+$ localisation};
+\node[io] (v2) at (v1.west |- M3) {readiness verdict\\[-1pt]\footnotesize safe at $b$ bits?};
+
+% ---------------- edges
+\draw[ar] (enc.east) -- ++(4mm,0) |- (M1.west);
+\draw[ar] (spec.east) -- ++(4mm,0) |- ([yshift=-6mm]M1.west);
+\draw[ar] (M1.east) -- node[lbl,above,midway]{$(h,J)$} (M2.west);
+\draw[ar] (M2.east) -- (v1.west);
+\draw[ar] ([xshift=-10mm]M1.south) |- ([yshift=3.4mm]M3.west);
+\draw[ar] (dev.east) -- ++(6mm,0) |- ([yshift=-3.4mm]M3.west);
+\draw[ar] (M3.east) -- (v2.west);
+\draw[dar] ([xshift=16mm]M2.south) -- node[lbl,right,midway,xshift=0.5mm]{$\lambda$ suspect} ([xshift=16mm]M3.north);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,8 @@
+﻿Tool and model: Claude Code 2.1.332 (non-interactive run), model claude-opus-5-5.
+Memory: off. CLAUDE.md, MCP servers and skills disabled; no web tools.
+Folder: held only the five files from encoder_task/ at launch.
+First message: PROMPT_to_paste.txt, unchanged. No further messages.
+How it was run: launched automatically by an earlier LLM session that had worked on QUENTRA, on the same account and machine. Nothing but the prompt file was passed to it.
+Access check: the recorded file reads, writes and shell commands refer only to the session folder. Shell access was not sandboxed to that folder.
+One compound shell command was blocked by permissions; the session then ran the validators one at a time.
+The session's files were not edited afterwards. The automated testing technique has not been run on it.

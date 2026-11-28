@@ -1,0 +1,16 @@
+fault,cat,N,XENC_fires,infeasible_optimum
+lost_constraint,F2,81,100.0,100.0
+penalty_swap,F1,81,100.0,100.0
+wrong_const,F2,81,100.0,100.0
+upper_only,new,81,100.0,100.0
+weak_block,new,30,100.0,100.0
+offbyone_block,new,81,100.0,100.0
+gamma_sign,F3,81,0.0,0.0
+node_order,F5,18,0.0,0.0
+linear_scale,new,81,0.0,0.0
+ising_identity,F7,81,0.0,0.0
+half_coupling,new,81,0.0,0.0
+drop_offset,F6,81,0.0,0.0
+objective_sign,F3,81,0.0,0.0
+term_scale,F4,79,0.0,0.0
+var_order,F5,81,0.0,0.0

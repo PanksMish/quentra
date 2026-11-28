@@ -1,0 +1,169 @@
+id,repo,sha,date,subject,url,is_fault,category,note
+124,dwavesystems/dimod,6ac026170a,2018-12-21,does not auto-fix itself anymore and removed empty bqm handling,https://github.com/dwavesystems/dimod/commit/6ac026170a,N,,"refactor FixedVariableComposite, no coefficient change"
+165,jpmorganchase/qokit,1aa27c12de,2025-02-13,"Removed unused imports, fixed sign for SK model.",https://github.com/jpmorganchase/qokit/commit/1aa27c12de,Y,F3,message: 'fixed sign for SK model' (qokit/sk.py)
+87,dwavesystems/dimod,2df06ae717,2020-05-14,Update version 0.9.1 -> 0.9.2,https://github.com/dwavesystems/dimod/commit/2df06ae717,N,,version bump
+99,dwavesystems/dimod,ae16ff3c61,2020-02-18,Add BQM.flip_variable and fix setting biases in VartypeViews,https://github.com/dwavesystems/dimod/commit/ae16ff3c61,Y,F7,? fixes bias arithmetic in VartypeView setters (spin/binary view conversion)
+147,entropicalabs/openqaoa,f5ed47ade2,2022-07-22,added fix to knapsack and slackfreeknapsack random_instance (#75),https://github.com/entropicalabs/openqaoa/commit/f5ed47ade2,N,,"random_instance generator crash fix, not the model"
+160,entropicalabs/openqaoa,410f0bb479,2022-05-12,Fix qubit placeholder rotation angle (#17),https://github.com/entropicalabs/openqaoa/commit/410f0bb479,N,,"circuit rotation angle/layout, not coefficients"
+156,entropicalabs/openqaoa,4f513fd336,2022-07-01,pyQuil SWAP decomposition + minor modifications to pyQuil backend (#33),https://github.com/entropicalabs/openqaoa/commit/4f513fd336,N,,pyQuil backend/SWAP decomposition
+130,dwavesystems/dimod,58e4e62f0f,2018-04-09,Fix bug in unembed_response,https://github.com/dwavesystems/dimod/commit/58e4e62f0f,N,,"unembed_response membership check, not coefficients"
+95,dwavesystems/dimod,d445ee643a,2020-02-27,bug fix on bqm generation,https://github.com/dwavesystems/dimod/commit/d445ee643a,N,,test-only change
+106,dwavesystems/dimod,ade3773f40,2019-10-22,Fix BQMView class for python 2.7,https://github.com/dwavesystems/dimod/commit/ade3773f40,N,,python2.7 metaclass compat
+163,entropicalabs/openqaoa,827e3ec734,2022-05-06,Dev pyquil (#4),https://github.com/entropicalabs/openqaoa/commit/827e3ec734,N,,backend feature work
+86,dwavesystems/dimod,43b3c02deb,2020-07-16,Fix FileView.seek to correctly seek the end for labelled BQMs,https://github.com/dwavesystems/dimod/commit/43b3c02deb,N,,serialization seek
+107,dwavesystems/dimod,94b69000d3,2019-09-30,Fix AdjDictBQM.add_variable doc example,https://github.com/dwavesystems/dimod/commit/94b69000d3,N,,docstring example
+139,recruit-communications/pyqubo,aafc0df1c1,2022-10-03,Release/1.3 (#189),https://github.com/recruit-communications/pyqubo/commit/aafc0df1c1,N,,release/perf/build
+83,dwavesystems/dimod,039f2cf340,2020-09-16,Fix DiscreteQuadraticModel.energy,https://github.com/dwavesystems/dimod/commit/039f2cf340,N,,"? DQM.energy stub returned 0: missing implementation, not a wrong coefficient"
+66,dwavesystems/dimod,43c5c57e8b,2021-06-11,Update version 0.10.0.dev4 -> 0.10.0.dev5,https://github.com/dwavesystems/dimod/commit/43c5c57e8b,N,,version bump
+109,dwavesystems/dimod,ff88e85970,2019-07-08,Fix bug in AdjArrayBQM.energies,https://github.com/dwavesystems/dimod/commit/ff88e85970,Y,F5,"? AdjArrayBQM.energies used wrong index (qi vs invars[u].first), evaluation side"
+155,entropicalabs/openqaoa,5a4db7d190,2022-07-05,Added error-raising when non-classical Hamiltonian is used in vectorised backend,https://github.com/entropicalabs/openqaoa/commit/5a4db7d190,N,,new error check for non-classical Hamiltonian
+110,dwavesystems/dimod,bab2605af3,2020-02-07,Update version 0.8.20 -> 0.8.21,https://github.com/dwavesystems/dimod/commit/bab2605af3,N,,version bump
+14,qiskit-community/qiskit-optimization,4be6becfee,2021-07-02,Fixed typos (#191),https://github.com/qiskit-community/qiskit-optimization/commit/4be6becfee,N,,typos/docstrings
+33,dwavesystems/dimod,d0117d45b6,2023-06-14,Fix CQM.from_dqm(),https://github.com/dwavesystems/dimod/commit/d0117d45b6,Y,F2,? CQM.from_dqm lost its one-hot constraints due to copy (conversion bug)
+103,dwavesystems/dimod,4e88785361,2020-01-23,Fix cybqm construction bugs,https://github.com/dwavesystems/dimod/commit/4e88785361,Y,F6,? BQM construction helper: offset not stored and linear bias used wrong value
+159,entropicalabs/openqaoa,35d26ad77d,2022-06-23,Update test_sim_qiskit.py,https://github.com/entropicalabs/openqaoa/commit/35d26ad77d,N,,tests only
+46,dwavesystems/dimod,62e39f460f,2022-03-02,Fix energy calculations for QMs with squared terms,https://github.com/dwavesystems/dimod/commit/62e39f460f,Y,F7,"? energy skipped squared/diagonal terms (< vs <=), evaluation side"
+168,jpmorganchase/qokit,163f7802d3,2023-12-13,flipped gamma sign in get_fixed_gamma_beta and fixed the test cases,https://github.com/jpmorganchase/qokit/commit/163f7802d3,Y,F3,? flipped gamma sign in get_fixed_gamma_beta (angle sign convention)
+127,dwavesystems/dimod,3f86b923d6,2018-08-13,Fix unembed_response for embeddings larger than the source bqm,https://github.com/dwavesystems/dimod/commit/3f86b923d6,N,,unembed_response signature/key handling
+154,entropicalabs/openqaoa,7a9fa59604,2022-07-06,renamed some variables and fixed spelling issues (#57),https://github.com/entropicalabs/openqaoa/commit/7a9fa59604,N,,"renames, typos, notebooks"
+25,qiskit-community/qiskit-optimization,edb879a264,2020-07-06,SummedOp updates & optimization converters to use Opflow (Qiskit/qiskit-aqua#1059),https://github.com/qiskit-community/qiskit-optimization/commit/edb879a264,N,,"refactor to opflow, no wrong coefficient"
+50,dwavesystems/dimod,d98c81a2e5,2021-11-17,Fix pyBQM.energies,https://github.com/dwavesystems/dimod/commit/d98c81a2e5,N,,? pyBQM.energies input validation for sample supersets
+12,qiskit-community/qiskit-optimization,e3b878ee69,2021-07-07,Special patterns of inequality constraint to penalty converters (#157),https://github.com/qiskit-community/qiskit-optimization/commit/e3b878ee69,N,,new feature: LinearInequalityToPenalty
+123,dwavesystems/dimod,63e6969f51,2019-01-07,Update version 0.8.1 -> 0.8.2,https://github.com/dwavesystems/dimod/commit/63e6969f51,N,,version bump
+75,dwavesystems/dimod,b90d76246c,2021-01-25,Fix DQM.add_constraint_as_quadratic seg faults,https://github.com/dwavesystems/dimod/commit/b90d76246c,N,,segfault guard (range check)
+145,entropicalabs/openqaoa,8bb7c5f78e,2022-10-10,Implement AWS Backend (#69),https://github.com/entropicalabs/openqaoa/commit/8bb7c5f78e,N,,new AWS backend
+81,dwavesystems/dimod,b9726d456e,2020-10-05,Update version 0.9.8 -> 0.9.9,https://github.com/dwavesystems/dimod/commit/b9726d456e,N,,version bump
+67,dwavesystems/dimod,fbca6263d5,2021-06-11,"Add make_header, read_header and write_header functions",https://github.com/dwavesystems/dimod/commit/fbca6263d5,N,,header serialization refactor
+125,dwavesystems/dimod,1c6f48f1ec,2018-11-06,Fix BinaryQuadraticModel.normalize docstring typo,https://github.com/dwavesystems/dimod/commit/1c6f48f1ec,N,,docstring typo
+91,dwavesystems/dimod,b9ac773208,2020-03-02,Fix RoofDualityComposite to work with all BQM types,https://github.com/dwavesystems/dimod/commit/b9ac773208,N,,"RoofDualityComposite compat, not coefficients"
+38,dwavesystems/dimod,c5c9c0da00,2022-10-21,Fix performance when loading linear BQMs,https://github.com/dwavesystems/dimod/commit/c5c9c0da00,N,,performance
+29,qiskit-community/qiskit-optimization,4e2ba0dc7f,2020-04-27,Qiskit Optimization (Qiskit/qiskit-aqua#877),https://github.com/qiskit-community/qiskit-optimization/commit/4e2ba0dc7f,N,,package restructure/rename
+96,dwavesystems/dimod,3d54125eb4,2020-02-21,Update version 0.9.0.dev5 -> 0.9.0.dev6,https://github.com/dwavesystems/dimod/commit/3d54125eb4,N,,version bump
+85,dwavesystems/dimod,d697266e41,2020-07-16,Update version 0.9.4 -> 0.9.5,https://github.com/dwavesystems/dimod/commit/d697266e41,N,,version bump
+61,dwavesystems/dimod,775081b74c,2021-07-06,Fix pyBQM and VartypeView shallow copy,https://github.com/dwavesystems/dimod/commit/775081b74c,N,,shallow copy support
+64,dwavesystems/dimod,c1905f84e3,2021-06-15,Fix mis-constructed BQMs in create_bqm_tests,https://github.com/dwavesystems/dimod/commit/c1905f84e3,N,,test-only
+47,dwavesystems/dimod,a1e4f0c791,2021-12-01,Fix and test some QM.energy and BQM.energy edgecases,https://github.com/dwavesystems/dimod/commit/a1e4f0c791,N,,empty-sample edge case in energy()
+89,dwavesystems/dimod,dc4ba3c75f,2020-03-04,Make minor fix/refactors for AdjArrayBQM c++ class,https://github.com/dwavesystems/dimod/commit/dc4ba3c75f,N,,C++ refactor
+151,entropicalabs/openqaoa,1382932035,2022-06-23,Update test_sim_qiskit.py,https://github.com/entropicalabs/openqaoa/commit/1382932035,N,,tests only
+63,dwavesystems/dimod,eb9d79b820,2021-06-21,Fix subtracting a BQM from a number,https://github.com/dwavesystems/dimod/commit/eb9d79b820,Y,F3,"number - BQM returned bqm - number (sign wrong) in __rsub__/isub, diff negates and adds offset"
+52,dwavesystems/dimod,107b2be32e,2021-11-16,Fix BQM.update docstring,https://github.com/dwavesystems/dimod/commit/107b2be32e,N,,docstring
+41,dwavesystems/dimod,e0d53596ca,2022-09-16,Fix SampleSet.from_samples_cqm for soft >= constraints,https://github.com/dwavesystems/dimod/commit/e0d53596ca,Y,F3,? soft >= constraint violation computed with wrong direction (evaluation side)
+150,entropicalabs/openqaoa,21813b7bdc,2022-06-27,update test_lowlevelgate.py,https://github.com/entropicalabs/openqaoa/commit/21813b7bdc,N,,tests only
+132,dwavesystems/dimod,8a8a90359c,2018-03-14,Fix incorrect energy bug in ExactSolver,https://github.com/dwavesystems/dimod/commit/8a8a90359c,Y,F6,? ExactSolver energies omitted BQM offset (evaluation side)
+144,entropicalabs/openqaoa,4f11b0b1be,2022-11-03,New Traveling Salesman QUBO Formulation (#89),https://github.com/entropicalabs/openqaoa/commit/4f11b0b1be,N,,new TSP formulation feature
+23,qiskit-community/qiskit-optimization,3cec0cc09f,2020-08-04,Make OptimizationResult read-only (all parameters of the constructor become mandatory) (Qiskit/qiskit-aqua#1131),https://github.com/qiskit-community/qiskit-optimization/commit/3cec0cc09f,N,,API/result class refactor
+153,entropicalabs/openqaoa,4b55c80d3c,2022-07-13,Fixed bug on FourierParams and added error message in utilities (#63),https://github.com/entropicalabs/openqaoa/commit/4b55c80d3c,N,,Fourier param asserts
+27,qiskit-community/qiskit-optimization,728d432c4d,2020-04-30,Native circuit library (Qiskit/qiskit-aqua#920),https://github.com/qiskit-community/qiskit-optimization/commit/728d432c4d,N,,"circuit library migration, tests"
+71,dwavesystems/dimod,40046bec52,2021-06-01,Fix BQM.add_bqm to correct sum duplicates,https://github.com/dwavesystems/dimod/commit/40046bec52,Y,F0,? add_bqm helper did not resize/sum duplicate biases correctly (BQM arithmetic helper)
+108,dwavesystems/dimod,7d7638e9cf,2019-09-30,Fix existing docstings for BQM.vartype,https://github.com/dwavesystems/dimod/commit/7d7638e9cf,N,,docstrings
+42,dwavesystems/dimod,86fa96e9a5,2022-09-15,Fix LP loading with soft constraints,https://github.com/dwavesystems/dimod/commit/86fa96e9a5,N,,LP dump attribute name
+53,dwavesystems/dimod,ddb5d64141,2021-09-03,Fix energy calculations for large integer values,https://github.com/dwavesystems/dimod/commit/ddb5d64141,N,,"? numeric overflow in energy evaluation (operation order), not the model"
+37,dwavesystems/dimod,efbfc47d55,2022-10-26,Fix C++ CQM copy assignment to correctly deepcopy constraints,https://github.com/dwavesystems/dimod/commit/efbfc47d55,N,,C++ CQM copy semantics
+6,qiskit-community/qiskit-optimization,77e4776af7,2022-04-21,Fix `from_ising` with identity terms (#356),https://github.com/qiskit-community/qiskit-optimization/commit/77e4776af7,Y,F7,"from_ising ignored identity-only terms (offset) / empty case, translators/ising.py"
+105,dwavesystems/dimod,b584529b3d,2020-01-13,Fix .from_qubo method for cybqms,https://github.com/dwavesystems/dimod/commit/b584529b3d,Y,F7,"? from_qubo passed Q as linear biases (cls(Q, offset, ...) -> cls({}, Q, ...))"
+158,entropicalabs/openqaoa,82ec473db0,2022-06-27,update test_lowlevelgate.py,https://github.com/entropicalabs/openqaoa/commit/82ec473db0,N,,tests only
+18,qiskit-community/qiskit-optimization,e27fd84cc7,2020-12-03,Add PauliSumOp (Qiskit/qiskit-aqua#1440),https://github.com/qiskit-community/qiskit-optimization/commit/e27fd84cc7,N,,new feature: PauliSumOp support
+126,dwavesystems/dimod,50568b20b9,2018-10-09,Fix equality for unordered components,https://github.com/dwavesystems/dimod/commit/50568b20b9,N,,SampleSet equality
+148,entropicalabs/openqaoa,aefc1e106b,2022-07-01,pyQuil SWAP decomposition + minor modifications to pyQuil backend (#33),https://github.com/entropicalabs/openqaoa/commit/aefc1e106b,N,,pyQuil SWAP decomposition
+115,dwavesystems/dimod,8f6895d935,2019-04-08,Update version 0.8.9 -> 0.8.10,https://github.com/dwavesystems/dimod/commit/8f6895d935,N,,version bump
+142,entropicalabs/openqaoa,9d39cb140f,2023-03-03,Bug Fix: Added missing constant term contribution in energy_expectation,https://github.com/entropicalabs/openqaoa/commit/9d39cb140f,Y,F6,? energy_expectation missed Hamiltonian constant term (evaluation side)
+78,dwavesystems/dimod,b747b5d773,2020-11-27,Fix bias type in AdjDictBQM constructed from ndarray,https://github.com/dwavesystems/dimod/commit/b747b5d773,N,,dtype handling
+9,qiskit-community/qiskit-optimization,7bf3e89e57,2022-01-12,A couple of minor improvements to docs/comments (#310),https://github.com/qiskit-community/qiskit-optimization/commit/7bf3e89e57,N,,docs/comments
+79,dwavesystems/dimod,1f2d96a978,2020-11-27,Fix BQM.from_numpy_vectors variable order in py35,https://github.com/dwavesystems/dimod/commit/1f2d96a978,Y,F5,? from_numpy_vectors variable order wrong under py35 dict ordering
+116,dwavesystems/dimod,f47b45fd26,2019-03-26,Update version 0.8.7 -> 0.8.8,https://github.com/dwavesystems/dimod/commit/f47b45fd26,N,,version bump
+30,dwavesystems/dimod,2cf5708cf9,2026-11-18,Fix the energy of expressions with no variables,https://github.com/dwavesystems/dimod/commit/2cf5708cf9,Y,F6,? expression energies returned 0 instead of offset when no variables (evaluation side)
+4,qiskit-community/qiskit-optimization,b606c9ac55,2023-09-05,fix order of slack variables in InequalityToEquality (#549),https://github.com/qiskit-community/qiskit-optimization/commit/b606c9ac55,Y,F5,message: 'fix order of slack variables in InequalityToEquality'
+40,dwavesystems/dimod,c11cc16783,2022-09-29,Restore the performance of CQM.from_file(),https://github.com/dwavesystems/dimod/commit/c11cc16783,N,,performance
+100,dwavesystems/dimod,afcd64911d,2020-02-10,Fix equality testing,https://github.com/dwavesystems/dimod/commit/afcd64911d,N,,equality testing
+80,dwavesystems/dimod,7e77a92872,2020-11-17,Fix description of uniform bqm generator,https://github.com/dwavesystems/dimod/commit/7e77a92872,N,,docstring
+55,dwavesystems/dimod,c2d617074a,2021-08-09,Fix adding integer variables with bounds via CQM.add_constraint_from_iterable,https://github.com/dwavesystems/dimod/commit/c2d617074a,Y,F2,? variable bounds lost when adding integer variables in add_constraint_from_iterable
+140,recruit-communications/pyqubo,ca2b52028e,2019-06-26,Fixed the label of visiting city count Constraint,https://github.com/recruit-communications/pyqubo/commit/ca2b52028e,N,,"notebook label only, no coefficient"
+44,dwavesystems/dimod,5c4fef455b,2022-04-08,Fix docstring bug in cqm.cqm_to_bqm(),https://github.com/dwavesystems/dimod/commit/5c4fef455b,N,,docstring
+112,dwavesystems/dimod,786803a7b7,2019-06-14,Bug fix energy calculation when offset is not a float/int,https://github.com/dwavesystems/dimod/commit/786803a7b7,N,,energy() with non-float offset type issue
+49,dwavesystems/dimod,c38b6a3aea,2021-11-19,Fix set subtraction with AdjVectorBQM.variables,https://github.com/dwavesystems/dimod/commit/c38b6a3aea,N,,set-subtraction on variables view
+135,dwavesystems/dimod,d1ccb7ed25,2018-02-09,Fix bug where offset was not applied,https://github.com/dwavesystems/dimod/commit/d1ccb7ed25,Y,F6,message: 'Fix bug where offset was not applied' in change_vartype
+60,dwavesystems/dimod,736c6ab5a7,2021-07-16,Fix inequality bug in BQM.add_linear_inequality_constraint (dwavesystems/dimod#904),https://github.com/dwavesystems/dimod/commit/736c6ab5a7,Y,F2,"message+diff: ub_c <= lb_c -> ub_c < lb_c, wrong boundary in add_linear_inequality_constraint"
+16,qiskit-community/qiskit-optimization,04adb4952f,2021-05-21,Add maximize to minimize converter (#114),https://github.com/qiskit-community/qiskit-optimization/commit/04adb4952f,N,,refactor: MaximizeToMinimize converter
+54,dwavesystems/dimod,1ced512148,2021-08-18,Add linear slack method to DQM.add_linear_inequality_constraint,https://github.com/dwavesystems/dimod/commit/1ced512148,N,,new feature: linear slack method
+21,qiskit-community/qiskit-optimization,a12de6ef1c,2020-09-18,Fix a bug of the integer to binary converter (Qiskit/qiskit-aqua#1256),https://github.com/qiskit-community/qiskit-optimization/commit/a12de6ef1c,Y,F5,? integer_to_binary used to_dict() without names so constraint variable mapping was wrong
+15,qiskit-community/qiskit-optimization,6280f916e1,2021-06-15,Adds translators between modeling libraries and quadratic program (#122),https://github.com/qiskit-community/qiskit-optimization/commit/6280f916e1,N,,new translators feature
+122,dwavesystems/dimod,a25ba61369,2019-01-11,Add HigherOrderComposite,https://github.com/dwavesystems/dimod/commit/a25ba61369,N,,new feature HigherOrderComposite
+77,dwavesystems/dimod,3760740a7a,2020-12-10,Fix misaligned energy values in printed sampleset,https://github.com/dwavesystems/dimod/commit/3760740a7a,N,,printing alignment
+10,qiskit-community/qiskit-optimization,17d6ac751c,2021-12-09,Perform minor updates to tutorials/02_converters_for_quadratic_programs (#296),https://github.com/qiskit-community/qiskit-optimization/commit/17d6ac751c,N,,tutorial text
+13,qiskit-community/qiskit-optimization,4347110991,2021-07-03,Fix `QuadraticProgramElement` when in-place copy of `QuadraticProgram` (#192),https://github.com/qiskit-community/qiskit-optimization/commit/4347110991,N,,copy semantics of QuadraticProgramElement
+17,qiskit-community/qiskit-optimization,d7d162a79e,2021-03-12,Redesign application classes for optimization problems (#31),https://github.com/qiskit-community/qiskit-optimization/commit/d7d162a79e,N,,feature: redesign of application classes
+48,dwavesystems/dimod,27942c4478,2021-11-30,Fix bqm_structured BinaryQuadraticModelStructureError error,https://github.com/dwavesystems/dimod/commit/27942c4478,N,,error message text
+59,dwavesystems/dimod,d092e92ea1,2021-07-17,Fix pyBQM.add_linear and pyBQM.add_quadratic,https://github.com/dwavesystems/dimod/commit/d092e92ea1,N,,zero-type construction robustness
+166,jpmorganchase/qokit,22e472b727,2024-01-29,"avoid abs to reduce ambiguity in tests, fix the sign",https://github.com/jpmorganchase/qokit/commit/22e472b727,N,,test-only sign change
+117,dwavesystems/dimod,45bd481dab,2019-03-12,Update version 0.6.7 -> 0.8.7,https://github.com/dwavesystems/dimod/commit/45bd481dab,N,,version bump
+121,dwavesystems/dimod,9245da6f86,2019-01-22,Update version 0.8.2 -> 0.8.3,https://github.com/dwavesystems/dimod/commit/9245da6f86,N,,version bump
+19,qiskit-community/qiskit-optimization,40029fb19d,2020-10-09,Handle infeasible filter criterion for NumPy(Minimum)Eigensolver and MinimumEigenOptimizer (Qiskit/qiskit-aqua#1310),https://github.com/qiskit-community/qiskit-optimization/commit/40029fb19d,N,,infeasible filter handling
+51,dwavesystems/dimod,d2cffcc101,2021-11-16,Fix stacklevel of bqm_index_labelled_input deprecation warning,https://github.com/dwavesystems/dimod/commit/d2cffcc101,N,,warning stacklevel
+157,entropicalabs/openqaoa,358e63985b,2022-06-28,Result object (#34),https://github.com/entropicalabs/openqaoa/commit/358e63985b,N,,"feature/result object, notebooks"
+3,qiskit-community/qiskit-optimization,1c8f5b10b7,2024-12-14,Fix typo in TSP description (#645),https://github.com/qiskit-community/qiskit-optimization/commit/1c8f5b10b7,N,,typo
+32,dwavesystems/dimod,c6bdbf816c,2022-12-01,Corrected channel power normalization issue,https://github.com/dwavesystems/dimod/commit/c6bdbf816c,N,,"? MIMO generator channel-power docs/return, not a QUBO encoding"
+82,dwavesystems/dimod,471154623e,2020-09-17,"Add .neighborhood(v, start) to c++ BQM",https://github.com/dwavesystems/dimod/commit/471154623e,N,,new C++ method
+134,dwavesystems/dimod,6e72e0e1d6,2018-02-14,- Fixed `test_embedding_utilities`. - Fixed field assignment bugs in `MinimizeEnergy`.,https://github.com/dwavesystems/dimod/commit/6e72e0e1d6,N,,"MinimizeEnergy field assignment, not encoding"
+74,dwavesystems/dimod,1ca7e6fe6e,2021-02-19,Fix linear bias calculation in DQM.add_linear_equality_constraint,https://github.com/dwavesystems/dimod/commit/1ca7e6fe6e,Y,F2,message: fix linear bias calculation in DQM.add_linear_equality_constraint
+102,dwavesystems/dimod,efb51b23b1,2020-01-29,Update version 0.9.0.dev2 -> 0.9.0.dev3,https://github.com/dwavesystems/dimod/commit/efb51b23b1,N,,version bump
+58,dwavesystems/dimod,c39677b4a7,2021-07-22,Fix `DQM` and `BQM.add_linear_equality_constraint`,https://github.com/dwavesystems/dimod/commit/c39677b4a7,Y,F2,diff: add_linear_equality_constraint called with wrong constant (-ub_c); message 'Fix ... add_linear_equality_constraint'
+31,dwavesystems/dimod,230f05cab4,2023-07-04,"Correct Nt normalization issue when attenuation matrix provided. Correct PEP8 whitespace issues, some other PEP8 issues.",https://github.com/dwavesystems/dimod/commit/230f05cab4,N,,"? MIMO generator normalisation + PEP8, generator not the encoding"
+34,dwavesystems/dimod,09387e7143,2023-05-09,Update issue templates to assign labels by default,https://github.com/dwavesystems/dimod/commit/09387e7143,N,,issue templates
+114,dwavesystems/dimod,39540828b5,2019-04-23,Update version 0.8.10 -> 0.8.11,https://github.com/dwavesystems/dimod/commit/39540828b5,N,,version bump
+141,entropicalabs/openqaoa,a9b0869784,2023-03-07,Adding the unbalanced penalization paper and solving some issues,https://github.com/entropicalabs/openqaoa/commit/a9b0869784,Y,F1,"? penalty terms restructured to match paper Eq.27 (unbalanced penalization), core converters.py"
+28,qiskit-community/qiskit-optimization,2cfdb8f9f1,2020-04-27,Operator Flow (Qiskit/qiskit-aqua#852),https://github.com/qiskit-community/qiskit-optimization/commit/2cfdb8f9f1,N,,operator flow migration
+149,entropicalabs/openqaoa,fbfde1b8ff,2022-06-28,Result object (#34),https://github.com/entropicalabs/openqaoa/commit/fbfde1b8ff,N,,result object feature/notebooks
+118,dwavesystems/dimod,15e6f93638,2019-02-26,Update version 0.8.5 -> 0.8.6,https://github.com/dwavesystems/dimod/commit/15e6f93638,N,,version bump
+92,dwavesystems/dimod,a1aa4219a5,2020-03-02,Fix FixedVariableComposite to work with all BQM types,https://github.com/dwavesystems/dimod/commit/a1aa4219a5,N,,composite type compat
+167,jpmorganchase/qokit,d6371a0fe5,2023-12-13,flipped gamma sign in get_fixed_gamma_beta and fixed the test cases,https://github.com/jpmorganchase/qokit/commit/d6371a0fe5,Y,F3,message: 'flipped gamma sign in get_fixed_gamma_beta'; diff negates 4*gamma
+98,dwavesystems/dimod,cb91acb5b2,2020-02-20,Fix BQM.to_serializable docs,https://github.com/dwavesystems/dimod/commit/cb91acb5b2,N,,docs
+129,dwavesystems/dimod,dac0bde9c7,2018-08-07,Fix recommended changes for BQM to_bson/from_bson discussed in #235,https://github.com/dwavesystems/dimod/commit/dac0bde9c7,N,,API cleanup to_bson
+101,dwavesystems/dimod,cdaf56213e,2020-02-14,Update version 0.9.0.dev3 -> 0.9.0.dev4,https://github.com/dwavesystems/dimod/commit/cdaf56213e,N,,version bump
+22,qiskit-community/qiskit-optimization,233d4b0849,2020-08-07,Properly deprecate quadratic program ising converter classes (Qiskit/qiskit-aqua#1178),https://github.com/qiskit-community/qiskit-optimization/commit/233d4b0849,N,,deprecation of converter classes
+97,dwavesystems/dimod,82009052a1,2020-02-21,Fix AdjArrayBQM type checking,https://github.com/dwavesystems/dimod/commit/82009052a1,N,,type check in constructor
+120,dwavesystems/dimod,6dd8ae9230,2019-01-28,Update version 0.8.3 -> 0.8.4,https://github.com/dwavesystems/dimod/commit/6dd8ae9230,N,,version bump
+133,dwavesystems/dimod,7331272c22,2018-02-28,Fix bug where offset was given as a float,https://github.com/dwavesystems/dimod/commit/7331272c22,Y,F6,? offset passed incorrectly to change_vartype in Sampler (offset applied to energy via wrong argument)
+131,dwavesystems/dimod,f4bba0faf5,2018-04-06,Bug fix: RuntimeWarning thrown in BQM unittests,https://github.com/dwavesystems/dimod/commit/f4bba0faf5,N,,test warning
+8,qiskit-community/qiskit-optimization,f1be804f7a,2022-02-11,Fix up to_ising docstring (#333),https://github.com/qiskit-community/qiskit-optimization/commit/f1be804f7a,N,,docstring
+62,dwavesystems/dimod,5e40d37e97,2021-07-06,"code style fix, added labels to constraints",https://github.com/dwavesystems/dimod/commit/5e40d37e97,N,,"style, labels"
+65,dwavesystems/dimod,7b20be3952,2021-06-15,Fix segmentation fault in BQM.set_linear,https://github.com/dwavesystems/dimod/commit/7b20be3952,N,,segfault fix in set_linear index lookup
+36,dwavesystems/dimod,91c7d1167a,2022-11-21,Fix copy kwarg of CQM.add_constraint_from_model(),https://github.com/dwavesystems/dimod/commit/91c7d1167a,N,,copy kwarg handling
+11,qiskit-community/qiskit-optimization,4385755611,2021-08-23,application: Sherrington Kirkpatrick (SK) model (#208),https://github.com/qiskit-community/qiskit-optimization/commit/4385755611,N,,new SK model application
+162,entropicalabs/openqaoa,5969491868,2022-05-12,Format examples (#13),https://github.com/entropicalabs/openqaoa/commit/5969491868,N,,notebooks/docs
+72,dwavesystems/dimod,a1dc3fe5b3,2021-05-11,Fix C++ BQM.add_bqm when given an reindexing,https://github.com/dwavesystems/dimod/commit/a1dc3fe5b3,Y,F5,diff: add_bqm indexed adj_[v] instead of adj_[mapping[v]] when reindexing
+164,jpmorganchase/qokit,94e302488c,2025-07-01,"Fixing issue 103. Refactored get_energy_terms_indices(), get_terms_offset(), get_terms_indices(), and get_terms(). Removed Hardcoded factor of 2 for four bodied",https://github.com/jpmorganchase/qokit/commit/94e302488c,Y,F4,message: removed hardcoded factor of 2 for four-bodied terms (qokit/labs.py)
+94,dwavesystems/dimod,9b77e72b00,2020-02-27,Fix minor structure/spelling issues in the bqm docs,https://github.com/dwavesystems/dimod/commit/9b77e72b00,N,,docs
+119,dwavesystems/dimod,328ea380de,2019-02-13,Fix py2 division for BinaryPolynomial.normalize,https://github.com/dwavesystems/dimod/commit/328ea380de,Y,F4,? py2 integer division made BinaryPolynomial.scale/normalize coefficients wrong
+2,qiskit-community/qiskit-optimization,154f9749c8,2025-08-06,Remove qiskit-algorithms dependency (#654),https://github.com/qiskit-community/qiskit-optimization/commit/154f9749c8,N,,dependency removal
+84,dwavesystems/dimod,12ba0c93a4,2020-09-21,Update version 0.9.5 -> 0.9.6,https://github.com/dwavesystems/dimod/commit/12ba0c93a4,N,,version bump
+161,entropicalabs/openqaoa,b07a554b9b,2022-05-12,cost and mixer hamiltonian n_qubits discrepancy fixed,https://github.com/entropicalabs/openqaoa/commit/b07a554b9b,N,,notebook
+88,dwavesystems/dimod,16cd1cae96,2020-03-05,Fix bug in c++ AdjArrayBQM.get_quadratic,https://github.com/dwavesystems/dimod/commit/16cd1cae96,N,,"? get_quadratic lookup guard in C++ BQM, accessor"
+138,dwavesystems/dimod,f76fdc2f6b,2017-10-10,0.2.0,https://github.com/dwavesystems/dimod/commit/f76fdc2f6b,N,,release 0.2.0 composites
+5,qiskit-community/qiskit-optimization,5f1aed0dce,2022-05-09,"Fix a few ""typos"" related to the Ising translator & its tests (#372)",https://github.com/qiskit-community/qiskit-optimization/commit/5f1aed0dce,N,,typos
+39,dwavesystems/dimod,da529f87e0,2022-09-29,Fix the weight type in CQMs with soft constraints loaded from files,https://github.com/dwavesystems/dimod/commit/da529f87e0,N,,weight dtype when loading
+146,entropicalabs/openqaoa,0ca953c902,2022-08-31,solving some problems with FromDocplex2IsingModel (#76),https://github.com/entropicalabs/openqaoa/commit/0ca953c902,N,,? mixed converter cleanups/types; no clear wrong coefficient
+35,dwavesystems/dimod,846611f5e3,2023-04-17,Fix discrete constraint marking in ConstrainedQuadraticModel::fix_variables(),https://github.com/dwavesystems/dimod/commit/846611f5e3,N,,? constraint is_onehot flag marking in fix_variables; metadata
+113,dwavesystems/dimod,f9d45fcefb,2019-05-07,Update version 0.8.11 -> 0.8.12,https://github.com/dwavesystems/dimod/commit/f9d45fcefb,N,,version bump
+57,dwavesystems/dimod,65ee3b5106,2021-07-26,Fix pyBQM.energies,https://github.com/dwavesystems/dimod/commit/65ee3b5106,N,,pyBQM.energies dtype handling
+70,dwavesystems/dimod,3ae17b3330,2021-05-28,Fix BQM.add_offset,https://github.com/dwavesystems/dimod/commit/3ae17b3330,N,,NameError fix (cls vs type(self)) in add_offset
+45,dwavesystems/dimod,4f8f0d744d,2022-03-14,Fix exceptions in CQM.add_discrete_from_model(),https://github.com/dwavesystems/dimod/commit/4f8f0d744d,N,,validation/exception for discrete constraint
+20,qiskit-community/qiskit-optimization,23d36c4447,2020-10-01,Refactoring `Grover` class in `QuantumAlgorithm` (Qiskit/qiskit-aqua#1268),https://github.com/qiskit-community/qiskit-optimization/commit/23d36c4447,N,,Grover refactor
+7,qiskit-community/qiskit-optimization,bdda4d2006,2022-02-22,Fix some API references (#336),https://github.com/qiskit-community/qiskit-optimization/commit/bdda4d2006,N,,API refs/docs
+56,dwavesystems/dimod,1eece548ea,2021-07-29,Fix AdjVectorBQM.to_file and AdjVectorBQM.from_file,https://github.com/dwavesystems/dimod/commit/1eece548ea,N,,file serialization
+76,dwavesystems/dimod,f456332b02,2020-12-11,Update version 0.9.12 -> 0.9.13,https://github.com/dwavesystems/dimod/commit/f456332b02,N,,version bump
+1,qiskit-community/qiskit-optimization,68515831ee,2025-08-18,Improved performance of `QuadraticExpression` and `LinearEqualityToPenalty` (#677),https://github.com/qiskit-community/qiskit-optimization/commit/68515831ee,N,,performance
+136,dwavesystems/dimod,6aaaeff073,2017-11-13,Fix typos and make minor tweaks to punctuation and wording for clarity,https://github.com/dwavesystems/dimod/commit/6aaaeff073,N,,typos
+128,dwavesystems/dimod,3c848ad0fb,2018-08-08,Fix typo in embed_ising argument name,https://github.com/dwavesystems/dimod/commit/3c848ad0fb,N,,typo in argument name
+69,dwavesystems/dimod,b619ea1427,2021-06-02,Fix constructing pyBQM from dense,https://github.com/dwavesystems/dimod/commit/b619ea1427,Y,F7,"diff: from-dense construction mishandled diagonal terms (now offset for SPIN, linear for BINARY)"
+137,dwavesystems/dimod,0c07693da5,2017-10-11,0.3.0,https://github.com/dwavesystems/dimod/commit/0c07693da5,N,,release 0.3.0
+43,dwavesystems/dimod,f3bacbe186,2022-08-12,"cleaned up unused imports, fixed typo in docstring for penalty, improved handling of unsupported penalty",https://github.com/dwavesystems/dimod/commit/f3bacbe186,N,,cleanup and unsupported-penalty handling
+111,dwavesystems/dimod,7ed878ae0b,2019-12-02,Update version 0.8.17 -> 0.8.18,https://github.com/dwavesystems/dimod/commit/7ed878ae0b,N,,version bump
+90,dwavesystems/dimod,8ede1b577d,2020-03-18,Update version 0.9.0 -> 0.9.1,https://github.com/dwavesystems/dimod/commit/8ede1b577d,N,,version bump
+73,dwavesystems/dimod,dc98404439,2021-03-04,Update version 0.9.13 -> 0.9.14,https://github.com/dwavesystems/dimod/commit/dc98404439,N,,version bump
+24,qiskit-community/qiskit-optimization,6a3f4cd9ef,2020-08-04,For the Enhancement of converters of QuadraticProgram (Qiskit/qiskit-aqua#1061),https://github.com/qiskit-community/qiskit-optimization/commit/6a3f4cd9ef,N,,converter refactor
+143,entropicalabs/openqaoa,dd314293a1,2022-11-16,fix to hamiltonian_from_graph,https://github.com/entropicalabs/openqaoa/commit/dd314293a1,Y,F5,? hamiltonian_from_graph singlet coefficients mapped via wrong node lookup
+93,dwavesystems/dimod,4df0aee649,2020-03-02,Fix ConnectedComponentsComposite to work with all BQM types,https://github.com/dwavesystems/dimod/commit/4df0aee649,N,,composite type compat
+104,dwavesystems/dimod,7e5e29e544,2020-01-17,Update version 0.9.0.dev1 -> 0.9.0.dev2,https://github.com/dwavesystems/dimod/commit/7e5e29e544,N,,version bump
+152,entropicalabs/openqaoa,8963de9d02,2022-07-13,Dev (#29),https://github.com/entropicalabs/openqaoa/commit/8963de9d02,N,,"merge of dev branch, infra"
+68,dwavesystems/dimod,cad368da1f,2021-06-08,Fix some type promotions in DictBQM,https://github.com/dwavesystems/dimod/commit/cad368da1f,N,,type promotion in DictBQM
+26,qiskit-community/qiskit-optimization,4a98c706bb,2020-06-16,Evaluate eigenvalues in MinEigenOptimizer more efficiently (Qiskit/qiskit-aqua#1045),https://github.com/qiskit-community/qiskit-optimization/commit/4a98c706bb,N,,performance of eigenvalue evaluation

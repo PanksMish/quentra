@@ -1,0 +1,505 @@
+=== FIRST MESSAGE (prompt file, sent unchanged) ===
+
+I need you to implement something from a written specification. Four files are attached: TASK.md is the
+specification, and instances.py, model.py, validate_encoder.py and validate_spec.py are support files you must
+not edit.
+
+Please read TASK.md and produce the four deliverables it asks for: encoder.py, scoring_spec.py,
+encoder_faults.py and design_notes.md.
+
+Three things before you start:
+
+1. Work only from TASK.md. Do not look up or adapt an existing formulation of this problem from papers,
+   libraries or tutorials, even if you recognise it. I want your own derivation.
+
+2. Your code will be tested afterwards by an automated technique. I am deliberately not telling you anything
+   about that technique, and I will not answer questions about it. Please do not try to infer it or write
+   toward it. If you find yourself guessing what a tester would check, stop and just write the most reasonable
+   implementation and the most realistic bugs you can.
+
+3. In design_notes.md, state accurately what you had available while writing: which files were in your context,
+   and whether anything beyond TASK.md and the three support files informed your design. An honest note that
+   something leaked in is far more useful to me than a clean-looking one.
+
+Both validators must pass: validate_encoder.py printing ALL OK, validate_spec.py printing SPEC OK.
+
+
+=== SESSION === Claude Code 2.1.332 model claude-opus-5-5 cwd C:\Users\SHRAVANI\encoder_session_B tools ['Bash', 'Edit', 'Glob', 'Read', 'Write'] mcp [] skills [] plugins [{'name': 'cc-plugin-agents-md', 'path': 'builtin', 'source': 'cc-plugin-agents-md@builtin'}, {'name': 'cc-plugin-telemetry', 'path': 'builtin', 'source': 'cc-plugin-telemetry@builtin'}, {'name': 'cc-plugin-privacy', 'path': 'builtin', 'source': 'cc-plugin-privacy@builtin'}, {'name': 'cc-plugin-plugin-authoring', 'path': 'builtin', 'source': 'cc-plugin-plugin-authoring@builtin'}]
+
+[tool call: Bash] {
+ "command": "ls -la",
+ "description": "List files in working directory"
+}
+
+[tool result] total 49
+drwxr-xr-x 1 SHRAVANI 197121    0 Nov 26 08:33 .
+drwxr-xr-x 1 SHRAVANI 197121    0 Nov 26 08:36 ..
+-rw-r--r-- 1 SHRAVANI 197121 5333 Nov 25 21:46 TASK.md
+-rw-r--r-- 1 SHRAVANI 197121 4173 Nov 25 21:46 instances.py
+-rw-r--r-- 1 SHRAVANI 197121  609 Nov 25 21:46 model.py
+-rw-r--r-- 1 SHRAVANI 197121 1218 Nov 25 21:46 validate_encoder.py
+-rw-r--r-- 1 SHRAVANI 197121 2305 Nov 25 21:46 validate_spec.py
+
+[tool call: Read] {
+ "file_path": "C:\\Users\\SHRAVANI\\encoder_session_B\\TASK.md"
+}
+
+[tool result] 1	# Task: implement a QUBO encoder for QoS-aware service composition, then write faulty variants of it
+2	
+3	Work from this specification alone. Do not search for, recall, or adapt any existing formulation for this
+4	problem from papers, libraries or tutorials. Another team will test your code with automated techniques; if
+5	your implementation mirrors a known one, their experiment measures nothing. Your own reasoning from this page
+6	is what is wanted, even where a textbook formula would be shorter.
+7	
+8	## The problem
+9	
+10	`instances.py` generates an instance `I` (class `Inst`):
+11	
+12	| field | meaning |
+13	|---|---|
+14	| `I.sizes`, `I.blocks()` | blocks (tasks) of candidate services; block-contiguous variable indexing |
+15	| `I.n`, `I.m`, `I.Q` | number of variables, blocks, QoS attributes |
+16	| `I.v` | raw QoS matrix, n × Q |
+17	| `I.types` | per attribute: `cost` (smaller is better), `benefit` (larger is better), `mult` (multiplicative quantity such as availability) |
+18	| `I.r` | relevance per candidate |
+19	| `I.c` | compatibility, symmetric, non-zero only between candidates of tasks joined by a dependency edge in `I.D` |
+20	| `I.alpha`, `I.beta`, `I.gamma` | weights on relevance, QoS and compatibility |
+21	| `I.omega` | attribute weights, sum to 1 |
+22	
+23	Select exactly one candidate per block so as to maximise
+24	
+25	```
+26	U(x) = alpha * sum_a r_a x_a  +  beta * sum_a score_a x_a  +  gamma * sum_{pairs} c_ab x_a x_b
+27	```
+28	
+29	where `score_a` combines candidate `a`'s QoS attributes with weights `omega` into a single higher-is-better
+30	value on a `[0,1]`-like scale, with cost attributes inverted.
+31	
+32	Encode this as a QUBO/Ising model whose global minimum over **all** binary vectors is the one-hot feasible
+33	selection maximising `U`.
+34	
+35	## Your design choices — please make them deliberately
+36	
+37	1. **Scoring rule.** How attributes are normalised and combined is yours: z-score with a squashing function,
+38	   distance to an ideal and anti-ideal point, max-scaling, a weighted geometric mean, a desirability function,
+39	   your own treatment of the `mult` type. Any sensible monotone design is valid.
+40	   **Two rules are already taken by other implementations in this study and must not be used: plain min-max
+41	   normalisation, and rank-percentile.** Pick a third, genuinely different approach.
+42	2. **Penalty.** You choose the one-hot penalty weight. Derive your own bound and show the derivation; do not
+43	   quote a standard one.
+44	3. **Construction.** Direct dictionary assembly, a polynomial or expression class, building in Ising spins and
+45	   converting — your choice.
+46	
+47	## Deliverables — four files, nothing else
+48	
+49	### 1. `encoder.py`
+50	
+51	```python
+52	def encode(I) -> model.Model        # your QUBO
+53	def utility(I, X) -> np.ndarray     # your intended U for the rows of a one-hot matrix X
+54	```
+55	
+56	Run `python3 validate_encoder.py` until it prints **ALL OK**.
+57	
+58	### 2. `scoring_spec.py`
+59	
+60	```python
+61	def score(I) -> np.ndarray          # shape (n,), the per-candidate score your encoder uses
+62	```
+63	
+64	A declaration of your scoring rule and nothing else: no penalty weight, no compatibility term, no relevance,
+65	no solver, no total utility. It must return exactly the `score_a` values your `encode` puts into the linear
+66	coefficients.
+67	
+68	Write it as a **separate expression of the same rule** — ideally a different algorithm reaching the same
+69	numbers — rather than importing a helper out of `encoder.py`. A declaration that reads back whatever `encode`
+70	computed states nothing about the encoder.
+71	
+72	Run `python3 validate_spec.py` until it prints **SPEC OK**. It checks your declaration against your own
+73	`utility`, so it catches compatibility or the penalty leaking into `score`, and a normalisation applied in one
+74	place but not the other.
+75	
+76	### 3. `encoder_faults.py`
+77	
+78	15 faulty variants of **your** encoder:
+79	
+80	```python
+81	def fault_01(I) -> model.Model: ...
+82	FAULTS = [dict(id="F01", fn=fault_01, kind="single", description="..."), ...]
+83	```
+84	
+85	- realistic bugs, spread across scoring, penalty, indexing, symmetry, constants, conversion and numerics
+86	- about 5 subtle: a wrong constant, an off-by-one in one block, a factor of 2 in one term, a rounding
+87	- at least 3 compound (two faults at once), with `kind="compound"`
+88	- none equivalent to your clean encoder on all instances; each must still return a well-formed `Model`
+89	
+90	Write these as bugs a competent person could plausibly commit. Do not try to make them easy or hard to detect —
+91	you have not been told what will be looking for them, and guessing would spoil the measurement.
+92	
+93	### 4. `design_notes.md`
+94	
+95	Your scoring rule and penalty rule in about five lines each, your penalty-bound derivation in one or two, and
+96	one line per fault saying what it breaks. At the top, state plainly what you had available while writing this:
+97	which files were in your context, and whether anything beyond this specification and the three support files
+98	informed the design. Accuracy there matters more than looking independent.
+99	
+100	## Rules
+101	
+102	- `numpy` only. Do not edit `instances.py`, `model.py`, `validate_encoder.py` or `validate_spec.py`.
+103	- No files beyond the four deliverables.
+104	- `validate_encoder.py` must print **ALL OK** and `validate_spec.py` must print **SPEC OK** before you finish.
+105	- Do not ask for, look for, or accept any description of how your code will be tested. If something about the
+106	  testing method reaches you anyway, say so in `design_notes.md`.
+107	
+
+[tool call: Read] {
+ "file_path": "C:\\Users\\SHRAVANI\\encoder_session_B\\instances.py"
+}
+
+[tool result] 1	"""Problem instances (do not modify)."""
+2	from dataclasses import dataclass, replace
+3	import numpy as np
+4	
+5	COST, BENEFIT, MULT = "cost", "benefit", "mult"
+6	TOL = 1e-9
+7	
+8	
+9	# ----------------------------------------------------------------------------- instances
+10	@dataclass
+11	class Inst:
+12	    sizes: list            # k_i per block (blocks are contiguous index ranges)
+13	    v: np.ndarray          # n x Q raw QoS
+14	    types: list            # per attribute: COST / BENEFIT / MULT
+15	    r: np.ndarray          # relevance
+16	    c: np.ndarray          # n x n symmetric compatibility on Ec (zero elsewhere)
+17	    D: list                # dependency edges (i, i')
+18	    alpha: float
+19	    beta: float
+20	    gamma: float
+21	    omega: np.ndarray
+22	
+23	    @property
+24	    def n(self): return int(sum(self.sizes))
+25	    @property
+26	    def m(self): return len(self.sizes)
+27	    @property
+28	    def Q(self): return self.v.shape[1]
+29	    def blocks(self):
+30	        off = np.concatenate([[0], np.cumsum(self.sizes)])
+31	        return [np.arange(off[i], off[i + 1]) for i in range(self.m)]
+32	
+33	
+34	def make_instance(subject: str, m: int, k: int, seed: int) -> Inst:
+35	    rng = np.random.default_rng(seed)
+36	    n = m * k
+37	    if subject == "S1":      # QSC: WS-DREAM-like response time + throughput
+38	        v = np.column_stack([rng.lognormal(-0.3, 1.0, n), rng.lognormal(2.5, 1.2, n)])
+39	        types = [COST, BENEFIT]; alpha, beta, gamma = 0.0, 1.0, 0.3
+40	        r = np.zeros(n)
+41	    elif subject == "S2":    # QWS-MQ: nine QWS attributes
+42	        v = np.column_stack([
+43	            rng.lognormal(5.5, 0.9, n),        # response time (ms)      cost
+44	            rng.uniform(70, 100, n),           # availability (%)        multiplicative
+45	            rng.lognormal(1.5, 1.0, n),        # throughput              benefit
+46	            rng.uniform(60, 100, n),           # successability          benefit
+47	            rng.uniform(40, 95, n),            # reliability (%)         multiplicative
+48	            rng.uniform(60, 100, n),           # compliance              benefit
+49	            rng.uniform(50, 95, n),            # best practices          benefit
+50	            rng.lognormal(3.0, 1.0, n),        # latency                 cost
+51	            rng.uniform(5, 95, n)])            # documentation           benefit
+52	        types = [COST, MULT, BENEFIT, BENEFIT, MULT, BENEFIT, BENEFIT, COST, BENEFIT]
+53	        alpha, beta, gamma = 0.0, 1.0, 0.3
+54	        r = np.zeros(n)
+55	    elif subject == "S3":    # LGC-Q: relevance + QoS + co-occurrence compatibility
+56	        v = np.column_stack([rng.lognormal(5.0, 1.0, n), rng.lognormal(2.0, 1.1, n),
+57	                             rng.uniform(60, 100, n)])
+58	        types = [COST, BENEFIT, MULT]; alpha, beta, gamma = 0.3, 0.5, 0.2
+59	        r = rng.beta(2, 2, n)
+60	    else:
+61	        raise ValueError(subject)
+62	    Q = v.shape[1]
+63	    omega = rng.dirichlet(np.ones(Q))
+64	    if subject == "S3":      # random DAG, at least one edge
+65	        D = [(i, j) for i in range(m) for j in range(i + 1, m) if rng.random() < 0.4]
+66	        if not D: D = [(0, 1)]
+67	    else:                    # chain
+68	        D = [(i, i + 1) for i in range(m - 1)]
+69	    c = np.zeros((n, n))
+70	    for (i, j) in D:
+71	        if subject == "S3":
+72	            blk = rng.poisson(1.5, (k, k)).astype(float)
+73	            blk = blk / max(blk.max(), 1.0)
+74	        else:
+75	            blk = rng.uniform(0, 1, (k, k))
+76	        c[i * k:(i + 1) * k, j * k:(j + 1) * k] = blk
+77	        c[j * k:(j + 1) * k, i * k:(i + 1) * k] = blk.T
+78	    return Inst([k] * m, v, types, r, c, D, alpha, beta, gamma, omega)
+79	
+80	
+81	# ----------------------------------------------------------------------------- reference utility (independent of Encoder)
+82	def ref_weights(I: Inst) -> np.ndarray:
+83	    w = I.alpha * I.r.copy()
+84	    for q in range(I.Q):
+85	        col = np.log(I.v[:, q]) if I.types[q] == MULT else I.v[:, q].astype(float)
+86	        lo, hi = col.min(), col.max()
+87	        s = (col - lo) / (hi - lo) if hi > lo else np.zeros_like(col)
+88	        if I.types[q] == COST: s = 1.0 - s
+89	        w = w + I.beta * I.omega[q] * s
+90	    return w
+91	
+92	
+93	def ref_U(I: Inst, X: np.ndarray) -> np.ndarray:
+94	    X = np.atleast_2d(X).astype(float)
+95	    return X @ ref_weights(I) + I.gamma * 0.5 * np.einsum("ij,ij->i", X @ I.c, X)
+96	
+
+[tool call: Read] {
+ "file_path": "C:\\Users\\SHRAVANI\\encoder_session_B\\model.py"
+}
+
+[tool result] 1	"""Output container. Do not modify."""
+2	from dataclasses import dataclass
+3	import numpy as np
+4	
+5	@dataclass
+6	class Model:
+7	    h: np.ndarray      # (n,)   linear coefficients, binary variables x in {0,1}
+8	    J: np.ndarray      # (n,n)  symmetric, zero diagonal; pair {a,b} contributes J[a,b]*x_a*x_b
+9	    e0: float          # constant term
+10	    kappa: float       # leave 0.0
+11	    lam: float         # one-hot penalty weight you used
+12	    sizes: list        # block sizes (instance.sizes)
+13	    def E(self, X):
+14	        X = np.atleast_2d(X)
+15	        return X @ self.h + 0.5 * np.einsum("ij,ij->i", X @ self.J, X) + self.e0
+16	
+
+[tool call: Read] {
+ "file_path": "C:\\Users\\SHRAVANI\\encoder_session_B\\validate_encoder.py"
+}
+
+[tool result] 1	"""Sanity check: your encoder (encoder.py: encode, utility) is a valid QUBO of your own utility.
+2	For small instances: (1) the global minimiser of E over ALL binary vectors is one-hot feasible; (2) it equals the argmax of utility over one-hot selections."""
+3	import numpy as np, itertools
+4	from instances import make_instance
+5	from encoder import encode, utility
+6	bad = 0
+7	for s in ("S1", "S2", "S3"):
+8	    for (m, k) in [(2, 2), (3, 2), (3, 3), (4, 3), (2, 4)]:
+9	        I = make_instance(s, m, k, 11); mod = encode(I); n = I.n
+10	        X = ((np.arange(2 ** n)[:, None] >> np.arange(n)) & 1).astype(float); E = mod.E(X); a = X[np.argmin(E)]
+11	        feas = all(a[b].sum() == 1 for b in I.blocks())
+12	        F = np.array([x for x in X if all(x[b].sum() == 1 for b in I.blocks())]); u = np.asarray(utility(I, F), float)
+13	        same = np.allclose(F[np.argmax(u)], a) or abs(u.max() - float(np.asarray(utility(I, a[None, :]))[0])) < 1e-9
+14	        ok = feas and same and mod.h.shape == (n,) and mod.J.shape == (n, n) and np.allclose(mod.J, mod.J.T) and np.allclose(np.diag(mod.J), 0)
+15	        bad += not ok; print(s, m, k, "ok" if ok else f"FAIL feasible={feas} argmax_match={same}")
+16	print("ALL OK" if not bad else f"{bad} FAILURES")
+17	
+
+[tool call: Read] {
+ "file_path": "C:\\Users\\SHRAVANI\\encoder_session_B\\validate_spec.py"
+}
+
+[tool result] 1	"""Self-check for scoring_spec.py — run this before you submit:  python3 validate_spec.py
+2	
+3	It checks YOUR declaration against YOUR OWN utility function, nothing of ours. Specifically, for one-hot
+4	selections it checks
+5	
+6	    utility(I, X)  ==  alpha * (r . x)  +  beta * (score(I) . x)  +  gamma * sum_{pairs} c_ab x_a x_b
+7	
+8	which is the objective given in the specification. If this fails, your score() is not the per-candidate score
+9	your encoder actually uses — the usual causes are compatibility or the penalty leaking into score(), a
+10	normalisation applied in one place and not the other, or a per-block rather than per-instance normalisation.
+11	
+12	A pass here does not mean your encoder is correct; validate_encoder.py is what checks that.
+13	"""
+14	import numpy as np, itertools, sys
+15	from instances import make_instance
+16	try:
+17	    from encoder import utility
+18	    from scoring_spec import score
+19	except ModuleNotFoundError as e:
+20	    print(f"missing file: {e.name}.py"); sys.exit(1)
+21	
+22	bad = 0
+23	for s in ("S1", "S2", "S3"):
+24	    for (m, k) in [(2, 2), (3, 2), (3, 3), (4, 3), (2, 4)]:
+25	        I = make_instance(s, m, k, 11); n = I.n; blocks = I.blocks()
+26	        X = np.array([[1.0 if a in sel else 0.0 for a in range(n)]
+27	                      for sel in itertools.product(*[list(b) for b in blocks])])
+28	        sc = np.asarray(score(I), dtype=float)
+29	        if sc.shape != (n,):
+30	            print(f"{s} {m}x{k}  FAIL  score(I) has shape {sc.shape}, expected ({n},)"); bad += 1; continue
+31	        want = I.alpha * (X @ I.r) + I.beta * (X @ sc) + I.gamma * 0.5 * np.einsum("ij,ij->i", X @ I.c, X)
+32	        got = np.asarray(utility(I, X), dtype=float).ravel()
+33	        err = float(np.abs(got - want).max())
+34	        # a constant difference across all selections is harmless (an offset in your utility, not in score)
+35	        err_c = float(np.abs((got - want) - (got - want).mean()).max())
+36	        ok = err_c < 1e-8
+37	        if ok and err > 1e-8:
+38	            print(f"{s} {m}x{k}  ok (constant offset {np.mean(got-want):+.4g} between utility and score; harmless)")
+39	        else:
+40	            print(f"{s} {m}x{k}  {'ok' if ok else f'FAIL  max deviation {err_c:.3g} over {len(X)} selections'}")
+41	        bad += not ok
+42	print("\nSPEC OK" if not bad else f"\n{bad} FAILURES — score() does not match the utility your encoder maximises")
+43	
+
+[tool call: Write] {
+ "file_path": "C:\\Users\\SHRAVANI\\encoder_session_B\\encoder.py",
+ "content": "\"\"\"QUBO encoder for QoS-aware service composition.\n\nScoring rule (\"robust-z logistic desirability\")\n    For each attribute q:\n      t = log(v) for multiplicative attributes, raw v otherwise\n      z = (t - median(t)) / (1.4826 * MAD(t))     (std fallback, then 0, if the spread vanishes)\n      z = -z for cost attributes\n      d_q = 0.5 * (1 + tanh(z / 2))               (logistic desirability in (0,1))\n    score_a = sum_q omega_q * d_q(a)\n\nConstruction\n    The energy E = -U + lam * sum_blocks (sum_{a in B} x_a - 1)^2 is assembled in Ising spins\n    s = 2x - 1 and then converted back to the binary model the container expects.\n\nPenalty\n    lam = 1.25 * G + 0.1, with G = max_a ( |w_a| + gamma * sum_b |c_ab| ), w = alpha r + beta score.\n    See design_notes.md for the derivation (single-flip repair argument).\n\"\"\"\nimport numpy as np\nfrom instances import COST, MULT\nimport model\n\nMAD_TO_SIGMA = 1.4826\n\n\ndef _desirability(I):\n    n, Q = I.v.shape\n    D = np.zeros((n, Q))\n    for q in range(Q):\n        t = I.v[:, q].astype(float)\n        if I.types[q] == MULT:\n            t = np.log(t)\n        med = np.median(t)\n        scale = MAD_TO_SIGMA * np.median(np.abs(t - med))\n        if scale <= 1e-12:\n            scale = t.std()\n        z = (t - med) / scale if scale > 1e-12 else np.zeros(n)\n        if I.types[q] == COST:\n            z = -z\n        D[:, q] = 0.5 * (1.0 + np.tanh(0.5 * z))\n    return D\n\n\ndef _score(I):\n    return _desirability(I) @ np.asarray(I.omega, float)\n\n\ndef _linear_weights(I):\n    return I.alpha * np.asarray(I.r, float) + I.beta * _score(I)\n\n\ndef penalty_weight(I, w=None):\n    if w is None:\n        w = _linear_weights(I)\n    C = I.gamma * np.abs(np.asarray(I.c, float))\n    np.fill_diagonal(C, 0.0)\n    G = float(np.max(np.abs(w) + C.sum(axis=1)))\n    return 1.25 * G + 0.1\n\n\ndef _ising(I, lam, w):\n    \"\"\"Return (c0, g, Gm) with E(s) = c0 + g.s + sum_{a<b} Gm[a,b] s_a s_b (Gm strictly upper).\"\"\"\n    n = I.n\n    c0 = 0.0\n    g = np.zeros(n)\n    Gm = np.zeros((n, n))\n    # -w_a x_a, x = (1+s)/2\n    c0 += -0.5 * w.sum()\n    g += -0.5 * w\n    # -gamma c_ab x_a x_b for each unordered pair a<b\n    K = -I.gamma * np.triu(np.asarray(I.c, float), 1)\n    c0 += 0.25 * K.sum()\n    g += 0.25 * (K.sum(axis=1) + K.sum(axis=0))\n    Gm += 0.25 * K\n    # lam * (sum_{a in B} x_a - 1)^2  =  lam/4 * [ k + 2 sum_{a<b} s_a s_b + 2(k-2) S + (k-2)^2 ]\n    for B in I.blocks():\n        k = len(B)\n        c0 += 0.25 * lam * (k + (k - 2) ** 2)\n        g[B] += 0.5 * lam * (k - 2)\n        for i, a in enumerate(B):\n            for b in B[i + 1:]:\n                Gm[a, b] += 0.5 * lam\n    return c0, g, Gm\n\n\ndef _ising_to_qubo(c0, g, Gm):\n    \"\"\"Substitute s = 2x - 1.\"\"\"\n    Gs = Gm + Gm.T\n    h = 2.0 * g - 2.0 * Gs.sum(axis=1)\n    J = 4.0 * Gs\n    np.fill_diagonal(J, 0.0)\n    e0 = c0 - g.sum() + np.triu(Gm, 1).sum()\n    return h, J, float(e0)\n\n\ndef encode(I) -> model.Model:\n    w = _linear_weights(I)\n    lam = penalty_weight(I, w)\n    c0, g, Gm = _ising(I, lam, w)\n    h, J, e0 = _ising_to_qubo(c0, g, Gm)\n    return model.Model(h=h, J=J, e0=e0, kappa=0.0, lam=float(lam), sizes=list(I.sizes))\n\n\ndef utility(I, X) -> np.ndarray:\n    X = np.atleast_2d(np.asarray(X, float))\n    w = _linear_weights(I)\n    return X @ w + I.gamma * 0.5 * np.einsum(\"ij,ij->i\", X @ np.asarray(I.c, float), X)\n"
+}
+
+[tool result] File created successfully at: C:\Users\SHRAVANI\encoder_session_B\encoder.py (file state is current in your context — no need to Read it back)
+
+[tool call: Write] {
+ "file_path": "C:\\Users\\SHRAVANI\\encoder_session_B\\scoring_spec.py",
+ "content": "\"\"\"Declaration of the per-candidate scoring rule (robust-z logistic desirability).\n\nRule, stated independently of encoder.py:\n  * orient every attribute so that larger is better: cost -> -v, benefit -> v, mult -> log v\n    (a multiplicative quantity aggregates as a product, so its additive scale is the logarithm);\n  * centre on the instance-wide median and divide by the normal-consistent MAD\n    (1.4826 * median absolute deviation; population std if that is zero; no scaling if both are zero);\n  * map through the logistic 1 / (1 + exp(-z)) to a (0,1) desirability;\n  * combine with the attribute weights omega (a convex combination, so the score stays in (0,1)).\n\nNormalisation is per instance, not per block.\n\"\"\"\nimport numpy as np\n\n\ndef _sorted_median(x):\n    s = sorted(float(t) for t in x)\n    n = len(s)\n    mid = n // 2\n    return s[mid] if n % 2 else 0.5 * (s[mid - 1] + s[mid])\n\n\ndef _logistic(z):\n    out = np.empty_like(z)\n    pos = z >= 0\n    out[pos] = 1.0 / (1.0 + np.exp(-z[pos]))\n    ez = np.exp(z[~pos])\n    out[~pos] = ez / (1.0 + ez)\n    return out\n\n\ndef score(I) -> np.ndarray:\n    n = I.v.shape[0]\n    total = np.zeros(n)\n    for q, kind in enumerate(I.types):\n        col = [float(x) for x in I.v[:, q]]\n        if kind == \"mult\":\n            oriented = np.array([np.log(x) for x in col])\n        elif kind == \"cost\":\n            oriented = -np.array(col)\n        elif kind == \"benefit\":\n            oriented = np.array(col)\n        else:\n            raise ValueError(kind)\n        centre = _sorted_median(oriented)\n        dev = oriented - centre\n        spread = 1.4826 * _sorted_median([abs(d) for d in dev])\n        if spread <= 1e-12:\n            spread = float(np.sqrt(np.mean(dev * dev) - np.mean(dev) ** 2))\n        z = dev / spread if spread > 1e-12 else np.zeros(n)\n        total += float(I.omega[q]) * _logistic(z)\n    return total\n"
+}
+
+[tool result] File created successfully at: C:\Users\SHRAVANI\encoder_session_B\scoring_spec.py (file state is current in your context — no need to Read it back)
+
+[tool call: Bash] {
+ "command": "(python3 --version || python --version); python3 validate_encoder.py 2>&1 | tail -3; python3 validate_spec.py 2>&1 | tail -3",
+ "description": "Run both validators"
+}
+
+[tool result ERROR] Permission for this tool use was denied. It requires approval, and this session has no approval surface — nobody can answer a permission prompt here — so it was denied automatically. The action was NOT performed; do not claim it succeeded, and do not retry it: this action, and anything else that requires approval, will be denied the same way for the rest of this session. Tell the user what was blocked and why you needed it, then continue with the parts of the task that do not require approval. What required approval: This command uses shell operators that require approval for safety
+
+[assistant] I've written encoder.py and scoring_spec.py, and now I'm trying to run the validators. A command that combined several steps was blocked, so I'll try one plain command at a time.
+
+[tool call: Bash] {
+ "command": "python3 C:/Users/SHRAVANI/encoder_session_B/validate_encoder.py",
+ "description": "Run encoder validator"
+}
+
+[tool result ERROR] Exit code 49
+Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases.
+
+[tool call: Bash] {
+ "command": "python C:/Users/SHRAVANI/encoder_session_B/validate_encoder.py",
+ "description": "Run encoder validator with python"
+}
+
+[tool result] S1 2 2 ok
+S1 3 2 ok
+S1 3 3 ok
+S1 4 3 ok
+S1 2 4 ok
+S2 2 2 ok
+S2 3 2 ok
+S2 3 3 ok
+S2 4 3 ok
+S2 2 4 ok
+S3 2 2 ok
+S3 3 2 ok
+S3 3 3 ok
+S3 4 3 ok
+S3 2 4 ok
+ALL OK
+
+[tool call: Bash] {
+ "command": "python C:/Users/SHRAVANI/encoder_session_B/validate_spec.py",
+ "description": "Run spec validator"
+}
+
+[tool result] S1 2x2  ok
+S1 3x2  ok
+S1 3x3  ok
+S1 4x3  ok
+S1 2x4  ok
+S2 2x2  ok
+S2 3x2  ok
+S2 3x3  ok
+S2 4x3  ok
+S2 2x4  ok
+S3 2x2  ok
+S3 3x2  ok
+S3 3x3  ok
+S3 4x3  ok
+S3 2x4  ok
+
+SPEC OK
+
+[assistant] Both validators pass. Next I'm writing the 15 faulty variants.
+
+[tool call: Write] {
+ "file_path": "C:\\Users\\SHRAVANI\\encoder_session_B\\encoder_faults.py",
+ "content": "\"\"\"Faulty variants of encoder.py.\n\nEach fault is a copy of the clean pipeline (score -> penalty -> Ising assembly -> binary conversion)\nwith one or two plausible bugs switched on. `_build(I, **bugs)` with no bugs reproduces encoder.encode.\n\"\"\"\nimport numpy as np\nfrom instances import COST, MULT\nimport model\n\n\ndef _desirability(I, no_cost_flip=False, no_mult_log=False, raw_mad=False, per_block=False):\n    n, Q = I.v.shape\n    D = np.zeros((n, Q))\n    groups = I.blocks() if per_block else [np.arange(n)]\n    for q in range(Q):\n        t_all = I.v[:, q].astype(float)\n        if I.types[q] == MULT and not no_mult_log:\n            t_all = np.log(t_all)\n        for idx in groups:\n            t = t_all[idx]\n            med = np.median(t)\n            mad = np.median(np.abs(t - med))\n            scale = mad if raw_mad else 1.4826 * mad\n            if scale <= 1e-12:\n                scale = t.std()\n            z = (t - med) / scale if scale > 1e-12 else np.zeros(len(idx))\n            if I.types[q] == COST and not no_cost_flip:\n                z = -z\n            D[idx, q] = 0.5 * (1.0 + np.tanh(0.5 * z))\n    return D\n\n\ndef _build(I, no_cost_flip=False, no_mult_log=False, raw_mad=False, per_block=False,\n           lam_no_compat=False, field_k_minus_1=False, last_block_short=False,\n           compat_double=False, conv_h_half=False, compat_quarter_as_half=False,\n           round_scores=False, swap_alpha_beta=False, e0_sign=False):\n    n = I.n\n    score = _desirability(I, no_cost_flip, no_mult_log, raw_mad, per_block) @ np.asarray(I.omega, float)\n    if round_scores:\n        score = np.round(score, 2)\n    a_w, b_w = (I.beta, I.alpha) if swap_alpha_beta else (I.alpha, I.beta)\n    w = a_w * np.asarray(I.r, float) + b_w * score\n\n    # penalty weight\n    C = I.gamma * np.abs(np.asarray(I.c, float))\n    np.fill_diagonal(C, 0.0)\n    G = float(np.max(np.abs(w))) if lam_no_compat else float(np.max(np.abs(w) + C.sum(axis=1)))\n    lam = 1.25 * G + 0.1\n\n    # Ising assembly\n    c0 = 0.0\n    g = np.zeros(n)\n    Gm = np.zeros((n, n))\n    c0 += -0.5 * w.sum()\n    g += -0.5 * w\n    K = -I.gamma * (np.asarray(I.c, float) if compat_double else np.triu(np.asarray(I.c, float), 1))\n    if compat_double:\n        np.fill_diagonal(K, 0.0)\n        K = K + K.T            # \"symmetrise\" a matrix that was already symmetric\n        K = np.triu(K, 1)\n    qk = 0.5 if compat_quarter_as_half else 0.25\n    c0 += 0.25 * K.sum()\n    g += 0.25 * (K.sum(axis=1) + K.sum(axis=0))\n    Gm += qk * K\n\n    off = np.concatenate([[0], np.cumsum(I.sizes)])\n    for i in range(I.m):\n        end = off[i + 1] - 1 if (last_block_short and i == I.m - 1) else off[i + 1]\n        B = np.arange(off[i], end)\n        k = len(B) if not (last_block_short and i == I.m - 1) else I.sizes[i]\n        c0 += 0.25 * lam * (k + (k - 2) ** 2)\n        g[B] += 0.5 * lam * ((k - 1) if field_k_minus_1 else (k - 2))\n        for j, a in enumerate(B):\n            for b in B[j + 1:]:\n                Gm[a, b] += 0.5 * lam\n\n    # Ising -> binary\n    Gs = Gm + Gm.T\n    h = 2.0 * g - (1.0 if conv_h_half else 2.0) * Gs.sum(axis=1)\n    J = 4.0 * Gs\n    np.fill_diagonal(J, 0.0)\n    e0 = c0 + (g.sum() if e0_sign else -g.sum()) + np.triu(Gm, 1).sum()\n    return model.Model(h=h, J=J, e0=float(e0), kappa=0.0, lam=float(lam), sizes=list(I.sizes))\n\n\ndef fault_01(I): return _build(I, no_cost_flip=True)\ndef fault_02(I): return _build(I, no_mult_log=True)\ndef fault_03(I): return _build(I, raw_mad=True)\ndef fault_04(I): return _build(I, per_block=True)\ndef fault_05(I): return _build(I, lam_no_compat=True)\ndef fault_06(I): return _build(I, field_k_minus_1=True)\ndef fault_07(I): return _build(I, last_block_short=True)\ndef fault_08(I): return _build(I, compat_double=True)\ndef fault_09(I): return _build(I, conv_h_half=True)\ndef fault_10(I): return _build(I, compat_quarter_as_half=True)\ndef fault_11(I): return _build(I, round_scores=True)\ndef fault_12(I): return _build(I, swap_alpha_beta=True)\ndef fault_13(I): return _build(I, no_mult_log=True, lam_no_compat=True)\ndef fault_14(I): return _build(I, last_block_short=True, conv_h_half=True)\ndef fault_15(I): return _build(I, raw_mad=True, e0_sign=True)\n\n\nFAULTS = [\n    dict(id=\"F01\", fn=fault_01, kind=\"single\",\n         description=\"scoring: cost attributes not inverted, so slower/cheaper-is-better columns reward high values\"),\n    dict(id=\"F02\", fn=fault_02, kind=\"single\",\n         description=\"scoring: multiplicative attributes normalised on the raw scale instead of the log scale\"),\n    dict(id=\"F03\", fn=fault_03, kind=\"single\",\n         description=\"scoring constant: raw MAD used as the spread, missing the 1.4826 normal-consistency factor\"),\n    dict(id=\"F04\", fn=fault_04, kind=\"single\",\n         description=\"scoring: median/MAD computed per block instead of over the whole instance\"),\n    dict(id=\"F05\", fn=fault_05, kind=\"single\",\n         description=\"penalty: bound uses only max|w_a| and omits the compatibility row sums, lambda can be too small\"),\n    dict(id=\"F06\", fn=fault_06, kind=\"single\",\n         description=\"penalty in spins: one-hot field uses (k-1) instead of (k-2), shifting every penalised linear term\"),\n    dict(id=\"F07\", fn=fault_07, kind=\"single\",\n         description=\"indexing: off-by-one end index, last candidate of the last block is left out of its one-hot penalty\"),\n    dict(id=\"F08\", fn=fault_08, kind=\"single\",\n         description=\"symmetry: already-symmetric c is symmetrised again, doubling every compatibility coefficient\"),\n    dict(id=\"F09\", fn=fault_09, kind=\"single\",\n         description=\"conversion: Ising->QUBO linear term subtracts sum_b G_ab once instead of twice\"),\n    dict(id=\"F10\", fn=fault_10, kind=\"single\",\n         description=\"constants: compatibility spin coupling uses K/2 instead of K/4 (field and constant left at K/4)\"),\n    dict(id=\"F11\", fn=fault_11, kind=\"single\",\n         description=\"numerics: per-candidate scores rounded to two decimals before weighting\"),\n    dict(id=\"F12\", fn=fault_12, kind=\"single\",\n         description=\"constants: alpha and beta swapped between the relevance and QoS terms\"),\n    dict(id=\"F13\", fn=fault_13, kind=\"compound\",\n         description=\"F02 + F05: mult attributes not logged, and lambda bound ignores compatibility\"),\n    dict(id=\"F14\", fn=fault_14, kind=\"compound\",\n         description=\"F07 + F09: last block's last candidate unpenalised, and halved coupling correction in conversion\"),\n    dict(id=\"F15\", fn=fault_15, kind=\"compound\",\n         description=\"F03 + sign error: raw MAD spread, and the Ising field sum added rather than subtracted in e0\"),\n]\n"
+}
+
+[tool result] File created successfully at: C:\Users\SHRAVANI\encoder_session_B\encoder_faults.py (file state is current in your context — no need to Read it back)
+
+[assistant] Now checking that the fault pipeline with no bugs reproduces the clean encoder, and that each fault really differs from it:
+
+[tool call: Bash] {
+ "command": "python -I -c \"import sys; sys.path.insert(0, 'C:/Users/SHRAVANI/encoder_session_B'); import numpy as np; from instances import make_instance; import encoder, encoder_faults as F; Is=[make_instance(s,m,k,sd) for s in ('S1','S2','S3') for (m,k) in [(2,2),(3,3),(4,3),(2,4)] for sd in (11,3)]; print('clean match', all(np.allclose(encoder.encode(I).h,F._build(I).h) and np.allclose(encoder.encode(I).J,F._build(I).J) and np.isclose(encoder.encode(I).e0,F._build(I).e0) for I in Is)); [print(f['id'], f['kind'], sum(not(np.allclose(encoder.encode(I).h,f['fn'](I).h) and np.allclose(encoder.encode(I).J,f['fn'](I).J) and np.isclose(encoder.encode(I).e0,f['fn'](I).e0)) for I in Is), len(Is), all(np.allclose(f['fn'](I).J,f['fn'](I).J.T) and np.allclose(np.diag(f['fn'](I).J),0) for I in Is)) for f in F.FAULTS]\"",
+ "description": "Compare fault models against clean encoder"
+}
+
+[tool result] clean match True
+F01 single 24 24 True
+F02 single 16 24 True
+F03 single 24 24 True
+F04 single 24 24 True
+F05 single 24 24 True
+F06 single 24 24 True
+F07 single 24 24 True
+F08 single 24 24 True
+F09 single 24 24 True
+F10 single 24 24 True
+F11 single 24 24 True
+F12 single 24 24 True
+F13 compound 24 24 True
+F14 compound 24 24 True
+F15 compound 24 24 True
+
+[assistant] Every fault produces a well-formed, symmetric model that differs from the clean one. F02 only differs on instances that have a `mult` attribute, which is S2 and S3. Last, the design notes:
+
+[tool call: Write] {
+ "file_path": "C:\\Users\\SHRAVANI\\encoder_session_B\\design_notes.md",
+ "content": "# Design notes\n\n## What I had available\n\n- **Files in my context:** TASK.md, instances.py, model.py, validate_encoder.py and validate_spec.py, read in\n  full. There was also the user's chat message, which repeated the brief (work only from TASK.md, don't infer\n  the testing method, be honest here). Nothing else: I did no web searches and read no papers or libraries.\n- **What instances.py showed me:** it contains a reference utility (`ref_weights`). That function uses min-max\n  normalisation, with `log` applied to `mult` columns and cost columns inverted. So I saw one complete scoring\n  rule before writing mine. My choice to take the log of `mult` attributes agrees with it. I would have\n  arrived at that independently, because the log is the natural additive scale for a product, but the\n  reference was in front of me and probably reinforced it. The rest of my rule (robust z, logistic) is\n  deliberately different from min-max.\n- **What the validators showed me:** the docstrings of validate_encoder.py and validate_spec.py say what those\n  two scripts check. validate_spec.py lists \"per-block rather than per-instance normalisation\" as a common\n  mistake, and that directly inspired fault F04. Nothing reached me about the separate automated testing\n  technique.\n- **Background knowledge:** I used general knowledge from training that was not looked up for this task: MAD\n  and its 1.4826 normal-consistency factor, the logistic function, the substitution x = (1+s)/2 between binary\n  and spin variables, and the general idea of a squared one-hot penalty. I do recognise the broad problem\n  family (one-hot constrained QUBO). The penalty bound below is my own single-flip argument, not a quoted one.\n- **Tooling:** `python3` isn't installed on this machine, so I ran both validators with `python`.\n\n## Scoring rule: robust-z logistic desirability\n\n1. Orient each attribute and pick its additive scale. `mult` uses log v, because multiplicative quantities\n   compose as products. `benefit` uses v, and `cost` uses v with the sign of z flipped.\n2. Centre on the instance-wide median. Scale by 1.4826·MAD, falling back to the std if the MAD is zero, and\n   to z = 0 if the std is zero too. This makes the rule robust to the heavy lognormal tails in the instances.\n3. Squash: d = ½(1 + tanh(z/2)), which is the logistic function. It is strictly monotone, lies in (0,1),\n   and an extreme outlier cannot push the other candidates' scores together (min-max can).\n4. score_a = Σ_q ω_q d_q(a), a convex combination, so the score stays in (0,1).\n5. scoring_spec.py restates the same rule with a different algorithm: a sort-based median, orientation\n   applied before centring, the exp form of the logistic, and the std computed from moments.\n\n## Penalty rule\n\nE(x) = −U(x) + λ Σ_B (Σ_{a∈B} x_a − 1)², with w = α r + β score and\nG = max_a ( |w_a| + γ Σ_b |c_ab| ), λ = 1.25·G + 0.1.\nI assemble E in Ising spins. Each block's penalty becomes λ/4·[k + 2Σ_{a<b} s_a s_b + 2(k−2)Σ s_a + (k−2)²].\nEach compatibility pair contributes K/4·(1 + s_a + s_b + s_a s_b) with K = −γ c_ab. I then substitute\ns = 2x − 1 to get h, J and e0.\n\n**Derivation.** The marginal utility of a single variable, given everything else, is\nw_a + γ Σ_b c_ab x_b, so its absolute value is at most G. Consider any infeasible x:\n- If a block has t ≥ 2 variables on, switching one off lowers the penalty by λ(2t−3) ≥ λ and costs at most G\n  in utility.\n- If a block has none on, switching one on lowers the penalty by λ and costs at most G.\n\nSo with λ > G, every infeasible x has a single-flip neighbour with strictly lower energy that is closer to\nfeasible. Repeating the flips ends at a feasible point, so the global minimum is feasible. On feasible points\nthe penalty is zero, so that minimum is the argmax of U. The factor 1.25 and the +0.1 are only a numerical\nmargin.\n\n## Faults (one line each)\n\n- **F01** Cost attributes are not inverted, so for those attributes a worse value gets a higher score.\n- **F02** `mult` attributes are normalised on the raw scale instead of the log scale. This only changes\n  instances that have a `mult` attribute (S2, S3).\n- **F03** The spread is the raw MAD, missing the 1.4826 factor. The logistic becomes steeper, which changes\n  how attribute scores trade off against each other.\n- **F04** The median and MAD are computed per block. Scores are then only comparable within a block, which\n  distorts the trade-off between blocks and against compatibility.\n- **F05** λ ignores the compatibility row sums. It can fall below the bound, so infeasible points with high\n  compatibility can win.\n- **F06** The spin field of the one-hot penalty uses (k−1) instead of (k−2). Every penalised variable gets an\n  extra −λ, which pushes the solution toward selecting too many.\n- **F07** An off-by-one block end means the last candidate of the last block is outside the one-hot penalty.\n  That candidate can be selected for free alongside another one.\n- **F08** The already-symmetric c is symmetrised again, which doubles every compatibility coupling.\n- **F09** In the Ising-to-binary conversion, the linear term subtracts Σ_b G_ab once instead of twice. This\n  breaks both the penalty's linear term and the compatibility term.\n- **F10** The compatibility spin coupling uses K/2 while its field and constant use K/4, so the pair energy\n  is wrong.\n- **F11** Scores are rounded to two decimals, which loses resolution and can create ties or reorder close\n  candidates.\n- **F12** α and β are swapped, giving the wrong relative weight to relevance and QoS.\n- **F13** (compound) F02 + F05.\n- **F14** (compound) F07 + F09.\n- **F15** (compound) F03, plus a sign error in e0 (Σg added instead of subtracted). The sign error alone only\n  shifts every energy by the same constant.\n"
+}
+
+[tool result] File created successfully at: C:\Users\SHRAVANI\encoder_session_B\design_notes.md (file state is current in your context — no need to Read it back)
+
+[tool call: Bash] {
+ "command": "ls -A C:/Users/SHRAVANI/encoder_session_B",
+ "description": "List directory contents"
+}
+
+[tool result] TASK.md
+__pycache__
+design_notes.md
+encoder.py
+encoder_faults.py
+instances.py
+model.py
+scoring_spec.py
+validate_encoder.py
+validate_spec.py
+
+[tool call: Bash] {
+ "command": "rm -r C:/Users/SHRAVANI/encoder_session_B/__pycache__",
+ "description": "Remove Python bytecode cache created by test runs"
+}
+
+[tool result] (Bash completed with no output)
+
+[assistant] I've written all four files, and both checks pass: `validate_encoder.py` prints **ALL OK** and `validate_spec.py` prints **SPEC OK**. This machine has no `python3` command, so I ran them with `python`.
+
+- **`encoder.py`**:
+  - **Scoring:** for each attribute I measure how far a candidate is from the median, in units of a spread estimate (1.4826 × the median absolute deviation, or MAD). I flip the sign for cost attributes, take the log first for `mult` ones, and squash the result into (0,1) with a logistic curve. The score is the weighted sum over attributes using `omega`.
+  - **Construction:** I build the energy in Ising spins and then convert it to the 0/1 form the `Model` class expects.
+  - **Penalty:** λ = 1.25·G + 0.1, where G = max_a(|w_a| + γ·Σ_b|c_ab|). Switching any one candidate on or off changes the utility by at most G. Once λ > G, every infeasible selection can flip one candidate to get strictly lower energy and move closer to feasible, so the global minimum is always a valid one-per-block selection.
+- **`scoring_spec.py`**: the same rule written independently, with no imports from `encoder.py`. It uses a sort-based median, a different form of the logistic and a different order of steps. It reproduces the encoder's scores exactly.
+- **`encoder_faults.py`**: 12 single faults and 3 compound ones, covering scoring, penalty, indexing, symmetry, constants, conversion and numerics. With all bugs switched off, the shared builder matches `encode` exactly. On 24 test instances every fault gives a well-formed, symmetric model that differs from the clean one. F02 (no log on `mult` attributes) only differs when an instance has a `mult` attribute, i.e. S2 and S3. Part of F15 is a sign error in the constant term, which by itself only shifts every energy by the same amount; I say so in the notes.
+- **`design_notes.md`**: the disclosure section says three things:
+  - `instances.py` contains a min-max reference scorer that also takes the log of `mult` columns. I saw it, and it may have reinforced my choice to do the same.
+  - The `validate_spec.py` docstring names "per-block normalisation" as a common mistake, and that directly gave me fault F04.
+  - I used general background knowledge (MAD, the logistic, the spin substitution) but looked nothing up.
+
+  Nothing about your testing technique reached me.
+
+Running the validators left a `__pycache__` folder behind, and I deleted it so the directory holds only the support files and the four deliverables.
+
+=== END === success turns 18

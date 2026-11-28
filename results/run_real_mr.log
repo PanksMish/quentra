@@ -1,0 +1,44 @@
+metamorphic relations: ENABLED (MR1, MR2, MR3, MR4, MR5)
+[real/Design operators] 60 instances, 1200 rows, 64s
+[real/Held-out A] 60 instances, 540 rows, 31s
+[real/Unseen B] 60 instances, 540 rows, 23s
+
+instances 180   non-equivalent mutants 2015   clean runs 180   equivalent filtered 85
+
+--- Design operators  (N=1104 non-equivalent mutants)
+method                           detection % [95% CI]       false alarm % [95% CI]
+OOV                               66.8 [ 64.6,  68.9]      0.0 [  0.0,   0.0]
+DIFFQ                              0.0 [  0.0,   0.0]      0.0 [  0.0,   0.0]
+MORPHQ                             0.0 [  0.0,   0.0]      0.0 [  0.0,   0.0]
+RANDT                             46.9 [ 46.1,  47.7]      0.0 [  0.0,   0.0]
+REFBF                             66.8 [ 64.6,  68.9]      0.0 [  0.0,   0.0]
+REFBF+                            90.9 [ 90.1,  91.6]      0.0 [  0.0,   0.0]
+QUENTRA-E (no ref, no solver)    100.0 [100.0, 100.0]      0.0 [  0.0,   0.0]
+QUENTRA (reference-free)         100.0 [100.0, 100.0]      0.0 [  0.0,   0.0]
+QUENTRA (full, with ref U)       100.0 [100.0, 100.0]      0.0 [  0.0,   0.0]
+
+--- Held-out A  (N=480 non-equivalent mutants)
+method                           detection % [95% CI]       false alarm % [95% CI]
+OOV                               10.8 [  7.7,  14.2]      0.0 [  0.0,   0.0]
+DIFFQ                              0.0 [  0.0,   0.0]      0.0 [  0.0,   0.0]
+MORPHQ                             0.0 [  0.0,   0.0]      0.0 [  0.0,   0.0]
+RANDT                              1.5 [  0.6,   2.5]      0.0 [  0.0,   0.0]
+REFBF                             10.8 [  7.7,  14.2]      0.0 [  0.0,   0.0]
+REFBF+                            77.9 [ 76.2,  79.6]      0.0 [  0.0,   0.0]
+QUENTRA-E (no ref, no solver)    100.0 [100.0, 100.0]      0.0 [  0.0,   0.0]
+QUENTRA (reference-free)         100.0 [100.0, 100.0]      0.0 [  0.0,   0.0]
+QUENTRA (full, with ref U)       100.0 [100.0, 100.0]      0.0 [  0.0,   0.0]
+
+--- Unseen B  (N=431 non-equivalent mutants)
+method                           detection % [95% CI]       false alarm % [95% CI]
+OOV                               13.2 [  9.2,  17.5]      0.0 [  0.0,   0.0]
+DIFFQ                              0.0 [  0.0,   0.0]      0.0 [  0.0,   0.0]
+MORPHQ                             0.0 [  0.0,   0.0]      0.0 [  0.0,   0.0]
+RANDT                              0.9 [  0.2,   1.9]      0.0 [  0.0,   0.0]
+REFBF                             13.2 [  9.2,  17.5]      0.0 [  0.0,   0.0]
+REFBF+                            84.7 [ 82.1,  87.2]      0.0 [  0.0,   0.0]
+QUENTRA-E (no ref, no solver)     90.5 [ 88.1,  92.9]      0.0 [  0.0,   0.0]
+QUENTRA (reference-free)          96.3 [ 94.6,  97.9]      0.0 [  0.0,   0.0]
+QUENTRA (full, with ref U)       100.0 [100.0, 100.0]      0.0 [  0.0,   0.0]
+
+wrote results/real_wsdream_mr.csv and tables/real_*_mr.* (126s)

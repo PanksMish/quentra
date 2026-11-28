@@ -1,0 +1,12 @@
+reproduced fault variants in quentra/thirdparty.py: 8  -> ['wrong_const', 'drop_offset', 'ising_identity', 'gamma_sign', 'objective_sign', 'var_order', 'node_order', 'lost_constraint']
+categories in the ORIGINAL 13-fault set: ['F2', 'F3', 'F5', 'F6', 'F7']
+categories in the newly agreed set:      ['F0', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7']
+
+NEW categories not present in the original set: ['F0', 'F1', 'F4']
+
+ACTION: RQ1 claims the technique reproduces real mined faults. Each new category needs either
+a reproduced variant in quentra/thirdparty.py (then re-run scripts/rq1_reproduce.py), or an
+explicit sentence saying it was found in the wild but not reproduced, and why.
+  F0: other encoding fault
+  F1: penalty magnitude/weight
+  F4: normalisation/scaling

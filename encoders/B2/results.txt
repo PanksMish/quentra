@@ -1,0 +1,59 @@
+Run date: Thu Nov 26 17:01:05 IST 2026
+Python 3.11.9 / numpy 2.2.6
+
+== validate_encoder.py ==
+S1 2 2 ok
+S1 3 2 ok
+S1 3 3 ok
+S1 4 3 ok
+S1 2 4 ok
+S2 2 2 ok
+S2 3 2 ok
+S2 3 3 ok
+S2 4 3 ok
+S2 2 4 ok
+S3 2 2 ok
+S3 3 2 ok
+S3 3 3 ok
+S3 4 3 ok
+S3 2 4 ok
+ALL OK
+
+== validate_spec.py ==
+S1 2x2  ok
+S1 3x2  ok
+S1 3x3  ok
+S1 4x3  ok
+S1 2x4  ok
+S2 2x2  ok
+S2 3x2  ok
+S2 3x3  ok
+S2 4x3  ok
+S2 2x4  ok
+S3 2x2  ok
+S3 3x2  ok
+S3 3x3  ok
+S3 4x3  ok
+S3 2x4  ok
+
+SPEC OK
+
+== extra fault check ==
+clean encoder, exhaustive over all binary vectors: 360/360 instances correct
+all 15 faults return a well-formed Model on all 360 instances
+instances on which each fault's h or J differs from the clean encoder:
+  F01: 360/360
+  F02: 240/360
+  F03: 360/360
+  F04: 360/360
+  F05: 360/360
+  F06: 360/360
+  F07: 360/360
+  F08: 360/360
+  F09: 360/360
+  F10: 360/360
+  F11: 360/360
+  F12: 360/360
+  F13: 240/360
+  F14: 360/360
+  F15: 360/360
