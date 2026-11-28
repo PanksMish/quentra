@@ -1,0 +1,7 @@
+fault,N,fires
+lost_constraint,18,100.0
+objective_sign,18,0.0
+penalty_swap,18,100.0
+term_scale,18,0.0
+weak_block,10,100.0
+wrong_const,18,100.0

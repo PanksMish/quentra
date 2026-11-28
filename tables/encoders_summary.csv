@@ -1,0 +1,4 @@
+encoder,SPEC_det,SPEC_far,E_det,E_far,MR_far,REFBFP
+E2 rank-percentile,100.0,0.0,100.0,100.0,100.0,99.0
+B1 robust-z logistic (HELD OUT),100.0,0.0,100.0,100.0,100.0,99.8
+B2 median-MAD softsign,100.0,0.0,100.0,100.0,100.0,98.3

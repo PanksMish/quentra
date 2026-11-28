@@ -1,0 +1,28 @@
+suite,method,N,detection,det_lo,det_hi,false_alarm,fa_lo,fa_hi
+Design operators,OOV,1104,66.8,64.6,68.9,0.0,0.0,0.0
+Design operators,DIFFQ,1104,0.0,0.0,0.0,0.0,0.0,0.0
+Design operators,MORPHQ,1104,0.0,0.0,0.0,0.0,0.0,0.0
+Design operators,RANDT,1104,46.9,46.1,47.7,0.0,0.0,0.0
+Design operators,REFBF,1104,66.8,64.6,68.9,0.0,0.0,0.0
+Design operators,REFBF+,1104,90.9,90.1,91.6,0.0,0.0,0.0
+Design operators,"QUENTRA-E (no ref, no solver)",1104,100.0,100.0,100.0,0.0,0.0,0.0
+Design operators,QUENTRA (reference-free),1104,100.0,100.0,100.0,0.0,0.0,0.0
+Design operators,"QUENTRA (full, with ref U)",1104,100.0,100.0,100.0,0.0,0.0,0.0
+Held-out A,OOV,480,10.8,7.7,14.2,0.0,0.0,0.0
+Held-out A,DIFFQ,480,0.0,0.0,0.0,0.0,0.0,0.0
+Held-out A,MORPHQ,480,0.0,0.0,0.0,0.0,0.0,0.0
+Held-out A,RANDT,480,1.5,0.6,2.5,0.0,0.0,0.0
+Held-out A,REFBF,480,10.8,7.7,14.2,0.0,0.0,0.0
+Held-out A,REFBF+,480,77.9,76.2,79.6,0.0,0.0,0.0
+Held-out A,"QUENTRA-E (no ref, no solver)",480,100.0,100.0,100.0,0.0,0.0,0.0
+Held-out A,QUENTRA (reference-free),480,100.0,100.0,100.0,0.0,0.0,0.0
+Held-out A,"QUENTRA (full, with ref U)",480,100.0,100.0,100.0,0.0,0.0,0.0
+Unseen B,OOV,431,13.2,9.2,17.5,0.0,0.0,0.0
+Unseen B,DIFFQ,431,0.0,0.0,0.0,0.0,0.0,0.0
+Unseen B,MORPHQ,431,0.0,0.0,0.0,0.0,0.0,0.0
+Unseen B,RANDT,431,0.9,0.2,1.9,0.0,0.0,0.0
+Unseen B,REFBF,431,13.2,9.2,17.5,0.0,0.0,0.0
+Unseen B,REFBF+,431,84.7,82.1,87.2,0.0,0.0,0.0
+Unseen B,"QUENTRA-E (no ref, no solver)",431,90.5,88.1,92.9,0.0,0.0,0.0
+Unseen B,QUENTRA (reference-free),431,90.5,88.1,92.9,0.0,0.0,0.0
+Unseen B,"QUENTRA (full, with ref U)",431,100.0,100.0,100.0,0.0,0.0,0.0

@@ -1,0 +1,14 @@
+,QUENTRA-E (no reference),REFBF+,REFBF,OOV,RANDT
+wrong_const,100.0,100.0,100.0,100.0,100.0
+drop_offset,100.0,100.0,0.0,0.0,100.0
+ising_identity,100.0,100.0,0.0,0.0,77.8
+gamma_sign,100.0,99.1,80.6,80.6,0.0
+objective_sign,100.0,100.0,100.0,100.0,100.0
+var_order,100.0,100.0,68.5,68.5,0.0
+lost_constraint,100.0,100.0,100.0,100.0,100.0
+node_order,100.0,95.6,88.9,88.9,0.0
+offbyone_block,100.0,100.0,100.0,100.0,100.0
+upper_only,100.0,100.0,100.0,100.0,100.0
+half_coupling,100.0,99.1,30.6,30.6,0.0
+weak_block,100.0,100.0,100.0,100.0,100.0
+linear_scale,100.0,100.0,4.6,3.7,18.5

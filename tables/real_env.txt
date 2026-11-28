@@ -1,0 +1,11 @@
+python 3.11.9 on Windows-10-10.0.26300-SP0
+numpy 2.2.6  pandas 2.3.3
+scipy 1.16.2  dimod 0.12.23
+seed_base 1500000  seeds_per_cell 5  cells [(2, 2), (3, 2), (4, 2), (5, 2), (6, 2), (2, 3), (3, 3), (4, 3), (5, 3), (2, 4), (3, 4), (4, 4)]
+instances 180  rows 2280  non-equivalent mutants 2015  clean runs 180
+equivalent mutants filtered 85
+runtime 12s
+data rtMatrix.txt: 11366758 bytes  sha256:064c72c389d6b4b8
+data tpMatrix.txt: 12415436 bytes  sha256:a83233b277a62b83
+data wslist.txt: 905556 bytes  sha256:e874f4b36518c343
+data userlist.txt: 30888 bytes  sha256:853a81fd54307dba

@@ -1,0 +1,9 @@
+suite,N,QUENTRA_S,QUENTRA_E,REFBFP,FAR_S,FAR_E
+Third-party encoder (15 faults),1456,68.1,100.0,99.8,0.0,100.0
+Design ops,2119,74.3,100.0,91.1,0.0,0.0
+Held-out A,936,23.1,100.0,75.9,0.0,0.0
+Unseen B,895,35.0,90.2,82.2,0.0,0.0
+Scale,156,64.1,100.0,85.3,0.0,0.0
+dimod mined,801,96.1,100.0,99.6,0.0,0.0
+dimod new,474,77.2,100.0,99.8,0.0,0.0
+Blind faults (46),4389,70.5,99.9,96.4,0.0,0.0

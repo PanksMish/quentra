@@ -1,0 +1,9 @@
+Variant,MS,Delta
+QUENTRA (full),100.0,0.0
+without PSC,100.0,0.0
+without ECO,80.13213780084946,-19.867862199150537
+without MR1-MR6,100.0,0.0
+without MR6 (paper's five MRs),100.0,0.0
+without equivalence filter,98.10185185185185,-1.8981481481481524
+ECO only (reference implementation required),81.54789995280792,-18.452100047192076
+"PSC + MR1-MR6 (reference-free, QUENTRA-NR)",80.13213780084946,-19.867862199150537

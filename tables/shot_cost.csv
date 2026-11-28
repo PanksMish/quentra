@@ -1,0 +1,5 @@
+configuration,sampler_calls,shots
+PSC + WF + EMR (coefficient-level),0,0
++ declared scoring spec,0,0
++ metamorphic relations,6,184320
+energy conformance (needs reference),1,30720
