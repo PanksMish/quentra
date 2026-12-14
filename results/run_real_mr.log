@@ -1,7 +1,7 @@
 metamorphic relations: ENABLED (MR1, MR2, MR3, MR4, MR5)
-[real/Design operators] 60 instances, 1200 rows, 64s
-[real/Held-out A] 60 instances, 540 rows, 31s
-[real/Unseen B] 60 instances, 540 rows, 23s
+[real/Design operators] 60 instances, 1200 rows, 13s
+[real/Held-out A] 60 instances, 540 rows, 8s
+[real/Unseen B] 60 instances, 540 rows, 7s
 
 instances 180   non-equivalent mutants 2015   clean runs 180   equivalent filtered 85
 
@@ -41,4 +41,4 @@ QUENTRA-E (no ref, no solver)     90.5 [ 88.1,  92.9]      0.0 [  0.0,   0.0]
 QUENTRA (reference-free)          96.3 [ 94.6,  97.9]      0.0 [  0.0,   0.0]
 QUENTRA (full, with ref U)       100.0 [100.0, 100.0]      0.0 [  0.0,   0.0]
 
-wrote results/real_wsdream_mr.csv and tables/real_*_mr.* (126s)
+wrote results/real_wsdream_mr.csv and tables/real_*_mr.* (29s)

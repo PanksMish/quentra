@@ -6,7 +6,7 @@ from scipy.stats import binom
 from .core import *
 from . import solvers as sv
 
-BASELINES = ["OOV", "DIFFQ", "REFBF", "REFBFP", "MORPHQ", "RANDT"]
+BASELINES = ["OOV", "DIFFQ", "REFBF", "REFBFP", "MORPHQ", "RANDT", "SPECTRAL"]
 
 
 @dataclass
@@ -168,6 +168,12 @@ def evaluate(I: Inst, enc: Encoder, ctx: Ctx, cfg: Cfg, seed: int) -> dict:
     out["DIFFQ"] = base_fail(lambda x: mod.E(x)[0] > emin + 1e-9 * (1 + abs(emin)))
     out["RANDT"] = base_fail(lambda x: (not feas(x, I.sizes)) or not (-1e-9 <= y_hat(mod, x) <= ctx.hi))
     out["MORPHQ"] = morphq_kill(mod)
+    # SPECTRAL: the Hamiltonian check of MetaMorphQ (Nguyen et al. 2026, layer L6) ported to this subject.
+    # Diagonalise the mutant Hamiltonian over {0,1}^n and compare its ground-state energy with the energy a
+    # faithful encoding must attain, which by Definition 4 is -vstar since the penalty vanishes on feasible x.
+    # Reference-based and solver-free; tolerance is the relative one used by REFBF+ rather than their
+    # absolute 0.01, which is the more generous choice for the baseline.
+    out["SPECTRAL"] = bool(abs(emin - (-ctx.vstar)) > 1e-7 * (1 + abs(ctx.vstar)))
     out["n_checks"] = len(pv)
     # detection cost: QUBO solves until the first kill (sequence PSC -> ECO -> MR checks in order; source solve counted once)
     calls = None
