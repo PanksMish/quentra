@@ -7,8 +7,10 @@ authors:
     given-names: Shravani
   - family-names: Mishra
     given-names: Pankaj
-  - family-names: Dalvi
-    given-names: Ashwini
+  - family-names: More
+    given-names: Nilkamal
+  - family-names: Okuhara
+    given-names: Shun
 repository-code: "https://github.com/panksmish/quentra"
 license: MIT
 version: "1.0.0"

@@ -205,7 +205,7 @@ def fig9():
                                     ("REFBF", "REFBF"), ("MR_any", "MR only")]):
         for sv, (ls, mk) in styles.items():
             d = n[n.solver == sv].sort_values("noise")
-            ax.plot(d.noise * 100 + (0.0 if sv=="QAOA-P" else 0.0), d[col], ls=ls, marker=mk, ms=4, color=W[[2, 5, 1, 6][i]],
+            ax.plot(d.noise * 100 + (0.0 if sv=="QAOA-P" else 0.0), d[col], ls=ls, marker=mk, ms=4, color=W[[2, 5, 1, 3][i]],
                     label=lab if sv == "QAOA-P" else None)
     ax.set_xlabel("Depolarising error rate (%)"); ax.set_ylabel("Detection (%)")
     ax.set_ylim(0, 105); ax.yaxis.set_major_locator(MultipleLocator(20))
