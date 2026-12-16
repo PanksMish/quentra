@@ -3,12 +3,14 @@ title: "QUENTRA: Fault-Based and Metamorphic Testing of QUBO Encodings for Quant
 message: "If you use this software, please cite the accompanying article."
 type: software
 authors:
-  - family-names: Mohode
+  - family-names: Mohide
     given-names: Shravani
   - family-names: Mishra
     given-names: Pankaj
-  - family-names: Dalvi
-    given-names: Ashwini
+  - family-names: More
+    given-names: Nilkamal
+  - family-names: Okuhara
+    given-names: Shun
 repository-code: "https://github.com/panksmish/quentra"
 license: MIT
 version: "1.0.0"

@@ -45,7 +45,7 @@ instances. Everything else in the paper runs without it.
 |---|---|---|
 | RQ1 mining | `python3 mining/mine.py` | `coding/candidates.csv` (needs local clones; see below) |
 | RQ1 agreement (κ) | `python3 scripts/analyse_coding.py` | `tables/kappa_report.txt`, `resolution_worksheet.csv`, `resolved_fault_set.csv`, `taxonomy_coverage.txt` |
-| RQ1 Table 3 | `python3 scripts/rq1_reproduce.py` | `results/rq1_reproduced.csv`, `tables/rq1_reproduced_detection.csv` |
+| RQ1 Table 5 | `python3 scripts/rq1_reproduce.py` | `results/rq1_reproduced.csv`, `tables/rq1_reproduced_detection.csv` |
 | RQ2 Table 4 | `python3 scripts/run_real.py --with-mrs` | `results/real_wsdream_mr.csv`, `tables/real_detection_mr.csv` |
 | RQ2 Tables 5–6, ablation Table 10 | `python3 scripts/analyse_real_metrics.py` | `tables/real_metrics.csv`, `real_stats.csv`, `real_ablation.csv`, `real_per_operator.csv` |
 | RQ3 Table 7 | `python3 scripts/run_encoder2.py encoders/B1 --with-mrs --label=encoder3_B1` | `results/encoder3_B1_mr.csv`, `tables/encoder3_B1_detection_mr.csv` |
@@ -73,6 +73,24 @@ The five are `qiskit-community/qiskit-optimization`, `dwavesystems/dimod`,
 `recruit-communications/pyqubo`, `entropicalabs/openqaoa` and `jpmorganchase/qokit`. Commit histories move,
 so a fresh run will return a superset of the 168 candidates we classified; `coding/candidates.csv` is the set
 as mined, and is what the coding sheets refer to.
+
+## Baselines
+
+Seven baselines are computed alongside the QUENTRA configurations, in `quentra/evaluate.py`:
+
+| Name | Origin | Needs a reference | Needs a solver |
+|---|---|---|---|
+| OOV | practice | yes | yes |
+| REFBF | practice | yes | yes |
+| REFBF+ | this work | yes | yes |
+| SPECTRAL | MetaMorphQ layer L6 (arXiv:2606.28742) | yes | no |
+| DIFFQ | QDiff-style re-implementation | no | yes |
+| MORPHQ | MorphQ-style re-implementation | no | yes |
+| RANDT | random testing | no | yes |
+
+`SPECTRAL` was added in November 2026, after the measured-QoS runs had been executed. It therefore appears in
+the mined-fault results and not yet in the measured-QoS ones; `RERUN_RQ2_WITH_SPECTRAL.md` is the request that
+closes that gap.
 
 ## Layout
 
